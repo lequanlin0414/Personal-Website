@@ -93,9 +93,9 @@
 <body class="overflow-hidden selection:bg-ink selection:text-white">
 
     <!-- ==================== 0. 全螢幕極簡角色探頭開場導入層（點擊任意處進入） ==================== -->
-    <div id="intro-overlay" role="button" tabindex="0" aria-label="Click anywhere to enter website" class="fixed inset-0 z-[100] bg-paper swiss-bg flex flex-col items-center justify-center px-6 cursor-pointer select-none">
+    <div id="intro-overlay" role="button" tabindex="0" aria-label="Click anywhere to enter website" class="fixed inset-0 z-[100] bg-paper swiss-bg flex flex-col items-center justify-center px-6 cursor-pointer select-none touch-manipulation">
         <div class="w-full max-w-lg flex flex-col items-center">
-            <!-- 問候對話框（已移除英文句點） -->
+            <!-- 問候對話框 -->
             <div id="intro-bubble" class="relative bg-white border-[1.5px] border-ink rounded-2xl px-6 py-4 shadow-sm mb-2 text-center opacity-0">
                 <p class="font-display font-bold text-base sm:text-lg text-ink tracking-tight">Welcome to Le-Chiuan’s Space</p>
                 <p class="text-xs sm:text-sm text-slate mt-0.5">歡迎來到林樂全的個人網站</p>
@@ -175,7 +175,7 @@
                         </g>
                     </g>
 
-                    <!-- 中央小角色（移除揮手手臂，維持安穩探頭） -->
+                    <!-- 中央小角色（維持安穩探頭） -->
                     <g clip-path="url(#intro-stage-clip)">
                         <g id="intro-character">
                             <!-- 頭頂暖黃色三道驚喜光芒 -->
@@ -1100,12 +1100,18 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-    let introOpen = true;
+    <script>
+        let introOpen = true;
         let isDismissingIntro = false;
+        let introEnterTl = null;
         let introIdleTweens = [];
 
-        // 0. 清除開場待機循環動畫
-        function killIntroIdleTweens() {
+        // 0. 清除開場進場與待機循環動畫
+        function killIntroTweens() {
+            if (introEnterTl) {
+                introEnterTl.kill();
+                introEnterTl = null;
+            }
             introIdleTweens.forEach(t => t && t.kill());
             introIdleTweens = [];
         }
@@ -1147,7 +1153,7 @@
 
             introOpen = true;
             isDismissingIntro = false;
-            killIntroIdleTweens();
+            killIntroTweens();
             window.removeEventListener('mousemove', handleIntroMouseMove);
             window.addEventListener('mousemove', handleIntroMouseMove);
 
@@ -1178,15 +1184,15 @@
             gsap.set(['.intro-parallax-near', '.intro-parallax-far'], { x: 0, y: 0 });
             gsap.set('#intro-bubble', { y: 14, scale: 0.88, opacity: 0 });
             gsap.set('#intro-prompt', { y: 8, opacity: 0 });
-            gsap.set('.intro-spark', { scale: 0, opacity: 0, transformOrigin: 'center bottom' });
-            gsap.set('#intro-eyes', { scaleY: 1, opacity: 1, transformOrigin: 'center center' });
+            gsap.set('.intro-spark', { scale: 0, opacity: 0, transformOrigin: '50% 100%' });
+            gsap.set('#intro-eyes', { scaleY: 1, opacity: 1, transformOrigin: '50% 50%' });
             gsap.set('#intro-happy-eyes', { opacity: 0 });
-            gsap.set('#intro-orbit', { opacity: 0, rotation: 0, transformOrigin: '180px 108px' });
-            gsap.set('.intro-deco', { scale: 0.5, opacity: 0, y: 0, transformOrigin: 'center center' });
-            gsap.set('.intro-spin', { rotation: 0, transformOrigin: 'center center' });
+            gsap.set('#intro-orbit', { opacity: 0, rotation: 0, transformOrigin: '50% 50%' });
+            gsap.set('.intro-deco', { scale: 0.5, opacity: 0, y: 0, transformOrigin: '50% 50%' });
+            gsap.set('.intro-spin', { rotation: 0, transformOrigin: '50% 50%' });
 
-            const tl = gsap.timeline();
-            tl.to('#intro-character', {
+            introEnterTl = gsap.timeline();
+            introEnterTl.to('#intro-character', {
                 y: 0,
                 duration: 0.72,
                 ease: 'back.out(1.65)'
@@ -1289,7 +1295,7 @@
         function dismissIntro() {
             if (!introOpen || isDismissingIntro) return;
             isDismissingIntro = true;
-            killIntroIdleTweens();
+            killIntroTweens();
             window.removeEventListener('mousemove', handleIntroMouseMove);
 
             const overlay = document.getElementById('intro-overlay');
