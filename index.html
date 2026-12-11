@@ -172,7 +172,7 @@
                         </div>
                     </div>
 
-                    <!-- 地點與學籍膠囊標籤（收緊 NTU'26 單引號間距） -->
+                    <!-- 地點與學籍膠囊標籤 -->
                     <div class="inline-flex items-center gap-2 bg-white border border-hairline px-4 py-2 rounded-full shadow-2xs">
                         <i class="fas fa-location-dot text-[11px] text-muted"></i>
                         <span class="font-sans text-xs font-medium text-ink tracking-tight">Taipei, Taiwan · NTU&#8217;26</span>
@@ -208,12 +208,12 @@
             </div>
         </section>
 
-        <!-- ==================== 4. SECTION 01 & 02: ABOUT ME & EXPERIENCE ==================== -->
+        <!-- ==================== 4. SECTION 01 & 02: ABOUT ME & EXPERIENCE（左右等高對齊） ==================== -->
         <section id="about-experience" class="py-16 border-b border-hairline">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
 
                 <!-- 左欄 (7/12): 01 / BIOGRAPHY -->
-                <div id="about" class="about-exp-card lg:col-span-7 bg-white border border-hairline rounded-2xl p-7 sm:p-9 space-y-6 scroll-mt-24">
+                <div id="about" class="about-exp-card lg:col-span-7 h-full bg-white border border-hairline rounded-2xl p-7 sm:p-9 flex flex-col space-y-6 scroll-mt-24">
                     <div class="border-b border-hairline pb-4">
                         <span class="font-mono text-xs uppercase tracking-wider text-muted block mb-1">01 / BIOGRAPHY</span>
                         <h2 class="font-display font-bold text-2xl text-ink tracking-tight">About Me 關於我</h2>
@@ -225,7 +225,7 @@
                             <p class="justified-text">我喜歡將零散且複雜的資訊整理成清晰的架構，並透過數據分析與視覺化找出值得關注的趨勢與洞察。除此之外，我也擁有豐富的海外學習、國際交流與團隊領導經驗。這些經歷不僅提升了我的環境適應力，也讓我學會如何與不同背景的人有效溝通與合作。我也樂於探索新的領域，並從不同觀點中學習。未來，我希望能結合分析思維、商業興趣與溝通能力，在新的環境中持續學習並創造實際價值。</p>
                         </div>
 
-                        <div class="space-y-4 text-muted pt-2 border-t border-hairline/70" lang="en">
+                        <div class="space-y-4 text-muted pt-3 border-t border-hairline/70" lang="en">
                             <p class="justified-text">I am Le-Chiuan Lin, a graduate of National Taiwan University with a B.S. in Agricultural Economics. I have always been curious about different industries and business topics. My academic and internship experiences have spanned finance and accounting, investment research, and market analysis, helping me develop the habit of approaching problems from multiple angles.</p>
                             <p class="justified-text">I enjoy organizing fragmented and complex information into clear structures and using data analysis and visualization to identify meaningful patterns and insights. Beyond analytical work, my study-abroad, cross-cultural, and leadership experiences have strengthened my adaptability and ability to collaborate with people from diverse backgrounds. I am also eager to explore new fields and learn from different perspectives. Going forward, I hope to combine analytical thinking, business curiosity, and communication to create practical value in new environments.</p>
                         </div>
@@ -233,74 +233,72 @@
                 </div>
 
                 <!-- 右欄 (5/12): 02 / TRACK RECORD -->
-                <div id="experience" class="about-exp-card lg:col-span-5 space-y-6 scroll-mt-24">
-                    <div class="bg-white border border-hairline rounded-2xl p-7 sm:p-8">
-                        <div class="border-b border-hairline pb-4 mb-6">
-                            <span class="font-mono text-xs uppercase tracking-wider text-muted block mb-1">02 / TRACK RECORD</span>
-                            <h2 class="font-display font-bold text-2xl text-ink tracking-tight">Experience 經歷</h2>
+                <div id="experience" class="about-exp-card lg:col-span-5 h-full bg-white border border-hairline rounded-2xl p-7 sm:p-8 flex flex-col scroll-mt-24">
+                    <div class="border-b border-hairline pb-4 mb-6">
+                        <span class="font-mono text-xs uppercase tracking-wider text-muted block mb-1">02 / TRACK RECORD</span>
+                        <h2 class="font-display font-bold text-2xl text-ink tracking-tight">Experience 經歷</h2>
+                    </div>
+
+                    <!-- 瑞士網格垂直時間軸（上方 4 實習深色點，下方 2 學歷淺灰點） -->
+                    <ol class="relative border-l border-hairline ml-2 space-y-5 mb-7">
+                        <li class="timeline-item pl-5 relative">
+                            <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                            <span class="font-mono text-[11px] text-muted block">Jul 2026 – Aug 2026</span>
+                            <h3 class="font-display font-bold text-sm text-ink leading-snug">CEO Assistant Intern 執行長特助實習生</h3>
+                            <p class="text-xs text-slate mt-0.5">Acer Gaming Inc. 宏碁遊戲</p>
+                        </li>
+                        <li class="timeline-item pl-5 relative">
+                            <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                            <span class="font-mono text-[11px] text-muted block">Jan 2026 – Feb 2026</span>
+                            <h3 class="font-display font-bold text-sm text-ink leading-snug">Investment Research Intern 投資研究實習生</h3>
+                            <p class="text-xs text-slate mt-0.5">Nine Martingale Investment Management 九鞅投資</p>
+                        </li>
+                        <li class="timeline-item pl-5 relative">
+                            <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                            <span class="font-mono text-[11px] text-muted block">Sep 2025 – Dec 2025</span>
+                            <h3 class="font-display font-bold text-sm text-ink leading-snug">Finance &amp; Accounting Intern 財務會計實習生</h3>
+                            <p class="text-xs text-slate mt-0.5">SAC Group, WPG Holdings 大聯大控股 品佳集團</p>
+                        </li>
+                        <li class="timeline-item pl-5 relative">
+                            <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                            <span class="font-mono text-[11px] text-muted block">Jun 2025 – Jul 2025</span>
+                            <h3 class="font-display font-bold text-sm text-ink leading-snug">Audit Intern 審計實習生</h3>
+                            <p class="text-xs text-slate mt-0.5">KPMG Taiwan 安侯建業聯合會計師事務所</p>
+                        </li>
+                        <li class="timeline-item pl-5 relative">
+                            <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                            <span class="font-mono text-[11px] text-muted block">Sep 2024 – May 2025</span>
+                            <h3 class="font-display font-bold text-sm text-ink leading-snug">Visiting Student, Dept. of Agricultural &amp; Applied Economics<br><span class="font-medium">農業與應用經濟學系 訪問學生</span></h3>
+                            <p class="text-xs text-slate mt-0.5">University of Wisconsin–Madison 威斯康辛大學麥迪遜分校</p>
+                        </li>
+                        <li class="timeline-item pl-5 relative">
+                            <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                            <span class="font-mono text-[11px] text-muted block">Sep 2022 – Jun 2026</span>
+                            <h3 class="font-display font-bold text-sm text-ink leading-snug">B.S. in Agricultural Economics 農業經濟學系 學士</h3>
+                            <p class="text-xs text-slate mt-0.5">National Taiwan University 國立臺灣大學</p>
+                        </li>
+                    </ol>
+
+                    <!-- 文件下載區（自動貼底對齊） -->
+                    <div class="mt-auto pt-6 border-t border-hairline">
+                        <div class="flex items-baseline justify-between gap-2 mb-1">
+                            <h3 class="font-display font-bold text-sm text-ink">Documents 文件下載</h3>
                         </div>
+                        <span class="font-mono text-[11px] text-muted block mb-3.5">Last Update December 2026</span>
 
-                        <!-- 瑞士網格垂直時間軸（上方 4 實習深色點，下方 2 學歷淺灰點） -->
-                        <ol class="relative border-l border-hairline ml-2 space-y-5">
-                            <li class="timeline-item pl-5 relative">
-                                <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
-                                <span class="font-mono text-[11px] text-muted block">Jul 2026 – Aug 2026</span>
-                                <h3 class="font-display font-bold text-sm text-ink leading-snug">CEO Assistant Intern 執行長特助實習生</h3>
-                                <p class="text-xs text-slate mt-0.5">Acer Gaming Inc. 宏碁遊戲</p>
-                            </li>
-                            <li class="timeline-item pl-5 relative">
-                                <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
-                                <span class="font-mono text-[11px] text-muted block">Jan 2026 – Feb 2026</span>
-                                <h3 class="font-display font-bold text-sm text-ink leading-snug">Investment Research Intern 投資研究實習生</h3>
-                                <p class="text-xs text-slate mt-0.5">Nine Martingale Investment Management 九鞅投資</p>
-                            </li>
-                            <li class="timeline-item pl-5 relative">
-                                <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
-                                <span class="font-mono text-[11px] text-muted block">Sep 2025 – Dec 2025</span>
-                                <h3 class="font-display font-bold text-sm text-ink leading-snug">Finance &amp; Accounting Intern 財務會計實習生</h3>
-                                <p class="text-xs text-slate mt-0.5">SAC Group, WPG Holdings 大聯大控股 品佳集團</p>
-                            </li>
-                            <li class="timeline-item pl-5 relative">
-                                <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
-                                <span class="font-mono text-[11px] text-muted block">Jun 2025 – Jul 2025</span>
-                                <h3 class="font-display font-bold text-sm text-ink leading-snug">Audit Intern 審計實習生</h3>
-                                <p class="text-xs text-slate mt-0.5">KPMG Taiwan 安侯建業聯合會計師事務所</p>
-                            </li>
-                            <li class="timeline-item pl-5 relative">
-                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 border-2 border-white absolute -left-[5.5px] top-1.5"></span>
-                                <span class="font-mono text-[11px] text-muted block">Sep 2024 – May 2025</span>
-                                <h3 class="font-display font-bold text-sm text-ink leading-snug">Visiting Student, Dept. of Agricultural &amp; Applied Economics<br><span class="font-medium">農業與應用經濟學系 訪問學生</span></h3>
-                                <p class="text-xs text-slate mt-0.5">University of Wisconsin–Madison 威斯康辛大學麥迪遜分校</p>
-                            </li>
-                            <li class="timeline-item pl-5 relative">
-                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 border-2 border-white absolute -left-[5.5px] top-1.5"></span>
-                                <span class="font-mono text-[11px] text-muted block">Sep 2022 – Jun 2026</span>
-                                <h3 class="font-display font-bold text-sm text-ink leading-snug">B.S. in Agricultural Economics 農業經濟學系 學士</h3>
-                                <p class="text-xs text-slate mt-0.5">National Taiwan University 國立臺灣大學</p>
-                            </li>
-                        </ol>
-
-                        <!-- 文件下載區（統一淺色風格與相同 PDF 圖標） -->
-                        <div class="mt-7 pt-6 border-t border-hairline">
-                            <div class="flex items-baseline justify-between gap-2 mb-1">
-                                <h3 class="font-display font-bold text-sm text-ink">Documents 文件下載</h3>
-                            </div>
-                            <span class="font-mono text-[11px] text-muted block mb-3.5">Last Update December 2026</span>
-
-                            <div class="space-y-2">
-                                <a href="Resume.pdf" download="LeChiuanLin_Resume.pdf" class="w-full inline-flex items-center justify-between bg-canvas text-ink border border-hairline text-xs font-medium px-4 py-2.5 rounded-lg hover:border-ink transition-colors">
-                                    <span class="inline-flex items-center gap-2"><i class="fas fa-file-pdf text-muted"></i> Resume 履歷</span>
-                                    <i class="fas fa-download text-[10px] text-muted"></i>
-                                </a>
-                                <a href="NTU_Transcript.pdf" download="LeChiuanLin_NTU_Transcript.pdf" class="w-full inline-flex items-center justify-between bg-canvas text-ink border border-hairline text-xs font-medium px-4 py-2.5 rounded-lg hover:border-ink transition-colors">
-                                    <span class="inline-flex items-center gap-2"><i class="fas fa-file-pdf text-muted"></i> NTU Transcript 臺大成績單</span>
-                                    <i class="fas fa-download text-[10px] text-muted"></i>
-                                </a>
-                                <a href="UWM_Transcript.pdf" download="LeChiuanLin_UWM_Transcript.pdf" class="w-full inline-flex items-center justify-between bg-canvas text-ink border border-hairline text-xs font-medium px-4 py-2.5 rounded-lg hover:border-ink transition-colors">
-                                    <span class="inline-flex items-center gap-2"><i class="fas fa-file-pdf text-muted"></i> UW-Madison Transcript 麥迪遜成績單</span>
-                                    <i class="fas fa-download text-[10px] text-muted"></i>
-                                </a>
-                            </div>
+                        <div class="space-y-2">
+                            <a href="Resume.pdf" download="LeChiuanLin_Resume.pdf" class="w-full inline-flex items-center justify-between bg-canvas text-ink border border-hairline text-xs font-medium px-4 py-2.5 rounded-lg hover:border-ink transition-colors">
+                                <span class="inline-flex items-center gap-2"><i class="fas fa-file-pdf text-muted"></i> Resume 履歷</span>
+                                <i class="fas fa-download text-[10px] text-muted"></i>
+                            </a>
+                            <a href="NTU_Transcript.pdf" download="LeChiuanLin_NTU_Transcript.pdf" class="w-full inline-flex items-center justify-between bg-canvas text-ink border border-hairline text-xs font-medium px-4 py-2.5 rounded-lg hover:border-ink transition-colors">
+                                <span class="inline-flex items-center gap-2"><i class="fas fa-file-pdf text-muted"></i> NTU Transcript 臺大成績單</span>
+                                <i class="fas fa-download text-[10px] text-muted"></i>
+                            </a>
+                            <a href="UWM_Transcript.pdf" download="LeChiuanLin_UWM_Transcript.pdf" class="w-full inline-flex items-center justify-between bg-canvas text-ink border border-hairline text-xs font-medium px-4 py-2.5 rounded-lg hover:border-ink transition-colors">
+                                <span class="inline-flex items-center gap-2"><i class="fas fa-file-pdf text-muted"></i> UW-Madison Transcript 麥迪遜成績單</span>
+                                <i class="fas fa-download text-[10px] text-muted"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -310,11 +308,11 @@
 
         <!-- ==================== 5. SECTION 03: PROJECTS 專案 ==================== -->
         <section id="projects" class="py-16 border-b border-hairline scroll-mt-20">
-            <!-- 標題與中英雙語互動分類篩選器 -->
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <!-- 標題與分類篩選器（上下分列避免標題擠壓換行） -->
+            <div class="flex flex-col gap-5 mb-10">
                 <div>
                     <span class="font-mono text-xs uppercase tracking-wider text-muted block mb-1.5">03 / SELECTED WORKS</span>
-                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">Projects 專案</h2>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight whitespace-nowrap">Projects 專案</h2>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2" id="project-filters">
@@ -322,7 +320,7 @@
                         All 全部 (9)
                     </button>
                     <button onclick="filterProjects('strategy')" data-filter="strategy" class="filter-btn font-sans text-xs px-3.5 py-2 rounded-lg bg-white text-slate border border-hairline hover:border-ink hover:text-ink transition-all">
-                        Strategy &amp; Finance 策略與財報 (2)
+                        Strategy &amp; Finance 策略與財務 (2)
                     </button>
                     <button onclick="filterProjects('quant')" data-filter="quant" class="filter-btn font-sans text-xs px-3.5 py-2 rounded-lg bg-white text-slate border border-hairline hover:border-ink hover:text-ink transition-all">
                         Quant &amp; Statistics 量化與統計 (2)
@@ -344,16 +342,12 @@
                     <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Digital Transformation</span>
                         <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
-                            <!-- 背景格線 -->
                             <line x1="20" y1="30" x2="220" y2="30" stroke="#E4E4E7" stroke-width="0.75"/>
                             <line x1="20" y1="58" x2="220" y2="58" stroke="#E4E4E7" stroke-width="0.75"/>
                             <line x1="20" y1="86" x2="220" y2="86" stroke="#A1A1AA" stroke-width="1"/>
-                            <!-- 硬體銷售比例下降（虛線） -->
                             <path d="M 24 44 C 85 50, 150 60, 214 68" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-dasharray="4 3"/>
-                            <!-- 數位平台與 ARPU 成長（實線） -->
                             <path class="svg-draw" d="M 24 78 C 82 72, 138 46, 214 26" fill="none" stroke="#18181B" stroke-width="2.3" stroke-linecap="round"/>
                             <circle cx="214" cy="26" r="3.2" fill="#18181B"/>
-                            <!-- ARPU 與 Hardware ↓ 左緣對齊 (x="136") -->
                             <text x="136" y="18" text-anchor="start" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#18181B">ARPU +11.8% CAGR</text>
                             <text x="136" y="79" text-anchor="start" font-family="JetBrains Mono" font-size="7.8" fill="#71717A">Hardware ↓</text>
                             <text x="22" y="98" font-family="JetBrains Mono" font-size="7.5" fill="#71717A">FY16</text>
@@ -363,7 +357,7 @@
                     <div class="p-6 flex-1 flex flex-col">
                         <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted mb-3">
                             <span>Summer 2026</span>
-                            <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Strategy &amp; Finance 策略與財報</span>
+                            <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Strategy &amp; Finance 策略與財務</span>
                         </div>
                         <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
                             PlayStation 之策略與財務分析
@@ -390,7 +384,6 @@
                     <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Consumer Insights</span>
                         <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
-                            <!-- 兩大趨勢匯聚至產品提案（純黑白灰線框） -->
                             <rect x="18" y="24" width="76" height="26" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.3"/>
                             <text x="56" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" font-weight="600" fill="#18181B">Retro</text>
 
@@ -435,7 +428,6 @@
                     <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Supply &amp; Trade</span>
                         <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
-                            <!-- 出口轉向節點流向圖 -->
                             <rect x="16" y="38" width="60" height="30" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.3"/>
                             <text x="46" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" font-weight="600" fill="#18181B">TW Farm</text>
 
@@ -474,41 +466,40 @@
                     </div>
                 </article>
 
-                <!-- 4. 巴拉圭之農業發展 -->
+                <!-- 4. 巴拉圭之農業發展（2016 / 2022 與垂直虛線 Drought） -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="economics">
                     <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Macro &amp; Climate</span>
                         <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
-                            <!-- 圖例（右上角純黑白灰） -->
-                            <rect x="148" y="10" width="7" height="7" rx="1" fill="#D4D4D8"/>
-                            <text x="158" y="16" font-family="JetBrains Mono" font-size="6.8" fill="#71717A">Soy</text>
-                            <line x1="184" y1="13.5" x2="195" y2="13.5" stroke="#18181B" stroke-width="1.8"/>
-                            <text x="199" y="16" font-family="JetBrains Mono" font-size="6.8" fill="#18181B">GDP</text>
+                            <!-- 圖例（右上角） -->
+                            <rect x="142" y="9" width="7" height="7" rx="1.5" fill="#D4D4D8"/>
+                            <text x="152" y="15" font-family="JetBrains Mono" font-size="7" fill="#71717A">Soy</text>
+                            <line x1="176" y1="12.5" x2="187" y2="12.5" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+                            <text x="191" y="15" font-family="JetBrains Mono" font-size="7" fill="#18181B">GDP</text>
 
-                            <!-- 基線與參考格線 -->
-                            <line x1="20" y1="36" x2="178" y2="36" stroke="#E4E4E7" stroke-width="0.75"/>
-                            <line x1="20" y1="62" x2="178" y2="62" stroke="#E4E4E7" stroke-width="0.75"/>
-                            <line x1="20" y1="86" x2="178" y2="86" stroke="#A1A1AA" stroke-width="1"/>
+                            <!-- 基線 -->
+                            <line x1="22" y1="84" x2="178" y2="84" stroke="#D4D4D8" stroke-width="1"/>
 
-                            <!-- 大豆產量柱狀圖（2016–2021 淺灰，2022 乾旱重挫深灰） -->
-                            <rect x="26" y="42" width="14" height="44" rx="1.5" fill="#D4D4D8"/>
-                            <rect x="48" y="34" width="14" height="52" rx="1.5" fill="#D4D4D8"/>
-                            <rect x="70" y="36" width="14" height="50" rx="1.5" fill="#D4D4D8"/>
-                            <rect x="92" y="46" width="14" height="40" rx="1.5" fill="#D4D4D8"/>
-                            <rect x="114" y="34" width="14" height="52" rx="1.5" fill="#D4D4D8"/>
-                            <rect x="136" y="40" width="14" height="46" rx="1.5" fill="#D4D4D8"/>
-                            <rect x="158" y="68" width="14" height="18" rx="1.5" fill="#52525B"/>
+                            <!-- 大豆產量長條（2016–2021 淺灰，2022 乾旱深灰） -->
+                            <rect x="27" y="48" width="12" height="36" rx="1.5" fill="#D4D4D8"/>
+                            <rect x="49" y="38" width="12" height="46" rx="1.5" fill="#D4D4D8"/>
+                            <rect x="71" y="40" width="12" height="44" rx="1.5" fill="#D4D4D8"/>
+                            <rect x="93" y="50" width="12" height="34" rx="1.5" fill="#D4D4D8"/>
+                            <rect x="115" y="38" width="12" height="46" rx="1.5" fill="#D4D4D8"/>
+                            <rect x="137" y="42" width="12" height="42" rx="1.5" fill="#D4D4D8"/>
+                            <rect x="159" y="68" width="12" height="16" rx="1.5" fill="#71717A"/>
 
-                            <!-- 實質 GDP 折線（純黑） -->
-                            <path class="svg-draw" d="M 33 50 L 55 44 L 77 52 L 99 66 L 121 68 L 143 46 L 165 76" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="165" cy="76" r="3" fill="#18181B"/>
+                            <!-- 實質 GDP 折線 -->
+                            <path class="svg-draw" d="M 33 47 L 55 37 L 77 44 L 99 57 L 121 53 L 143 40 L 165 70" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="165" cy="70" r="2.8" fill="#18181B"/>
 
-                            <!-- 2022 Drought 放在右側留白處，完全不碰線條與長條 -->
-                            <text x="184" y="66" font-family="JetBrains Mono" font-size="7.5" font-weight="600" fill="#18181B">2022</text>
-                            <text x="184" y="77" font-family="JetBrains Mono" font-size="7.5" fill="#52525B">Drought</text>
+                            <!-- 2022 垂直虛線與 Drought 標註（不重疊長條與折線） -->
+                            <line x1="165" y1="27" x2="165" y2="63" stroke="#71717A" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+                            <text x="172" y="43" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#52525B">Drought</text>
 
-                            <text x="26" y="98" font-family="JetBrains Mono" font-size="7.2" fill="#71717A">'16</text>
-                            <text x="158" y="98" font-family="JetBrains Mono" font-size="7.2" fill="#71717A">'22</text>
+                            <!-- 橫軸年份 2016 / 2022 -->
+                            <text x="33" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#71717A">2016</text>
+                            <text x="165" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#71717A">2022</text>
                         </svg>
                     </div>
                     <div class="p-6 flex-1 flex flex-col">
@@ -544,12 +535,9 @@
                             <line x1="20" y1="30" x2="220" y2="30" stroke="#E4E4E7" stroke-width="0.75"/>
                             <line x1="20" y1="58" x2="220" y2="58" stroke="#E4E4E7" stroke-width="0.75"/>
                             <line x1="20" y1="86" x2="220" y2="86" stroke="#A1A1AA" stroke-width="1"/>
-                            <!-- SPX 基準線（虛線） -->
                             <path d="M 24 80 L 58 76 L 94 71 L 132 63 L 170 55 L 214 44" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-dasharray="4 3"/>
-                            <!-- 雙因子增強策略（實線） -->
                             <path class="svg-draw" d="M 24 80 L 58 72 L 94 61 L 132 49 L 170 36 L 214 22" fill="none" stroke="#18181B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                             <circle cx="214" cy="22" r="3" fill="#18181B"/>
-                            <!-- 標籤避開虛線與曲線，無黑色色塊 -->
                             <text x="128" y="20" text-anchor="start" font-family="JetBrains Mono" font-size="7.6" font-weight="600" fill="#18181B">Dual-Factor 13%</text>
                             <text x="172" y="69" text-anchor="start" font-family="JetBrains Mono" font-size="7.6" fill="#71717A">SPX 11%</text>
                             <text x="22" y="98" font-family="JetBrains Mono" font-size="7.2" fill="#71717A">2006</text>
@@ -586,7 +574,6 @@
                     <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Product Design</span>
                         <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
-                            <!-- 左側：揪吃飯介面線框 -->
                             <rect x="20" y="26" width="84" height="62" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="1.3"/>
                             <text x="30" y="41" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#18181B">MEAL</text>
                             <text x="94" y="41" text-anchor="end" font-family="JetBrains Mono" font-size="7" fill="#71717A">4/6</text>
@@ -595,12 +582,10 @@
                             <rect x="30" y="61" width="36" height="4" rx="2" fill="#D4D4D8"/>
                             <rect x="30" y="70" width="52" height="4" rx="2" fill="#E4E4E7"/>
 
-                            <!-- 中間雙向連結箭頭（無圓點） -->
                             <line class="svg-draw" x1="108" y1="57" x2="132" y2="57" stroke="#52525B" stroke-width="1.4"/>
                             <path d="M 128 53 L 133 57 L 128 61" fill="none" stroke="#52525B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M 112 53 L 107 57 L 112 61" fill="none" stroke="#52525B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
 
-                            <!-- 右側：聊一聊介面線框 -->
                             <rect x="136" y="26" width="84" height="62" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="1.3"/>
                             <text x="146" y="41" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#18181B">MESSAGE</text>
                             <rect x="146" y="49" width="46" height="11" rx="4" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="0.9"/>
@@ -640,10 +625,8 @@
                             <line x1="22" y1="32" x2="218" y2="32" stroke="#E4E4E7" stroke-width="0.75"/>
                             <line x1="22" y1="59" x2="218" y2="59" stroke="#E4E4E7" stroke-width="0.75"/>
                             <line x1="22" y1="86" x2="218" y2="86" stroke="#A1A1AA" stroke-width="1"/>
-                            <!-- OECD 持續上升 (66% -> 82%) -->
                             <path class="svg-draw" d="M 28 72 L 90 54 L 152 39 L 210 28" fill="none" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
                             <circle cx="210" cy="28" r="3" fill="#18181B"/>
-                            <!-- U.S. 停滯曲線 (74% -> 76%) -->
                             <path d="M 28 54 L 90 48 L 152 52 L 210 50" fill="none" stroke="#A1A1AA" stroke-width="1.8" stroke-dasharray="4 3"/>
                             <text x="164" y="21" font-family="JetBrains Mono" font-size="7.6" font-weight="600" fill="#18181B">OECD 82%</text>
                             <text x="168" y="64" font-family="JetBrains Mono" font-size="7.6" fill="#71717A">U.S. 76%</text>
@@ -676,27 +659,30 @@
                     </div>
                 </article>
 
-                <!-- 8. 臺灣水泥產業之關聯統計分析 -->
+                <!-- 8. 臺灣水泥產業之關聯統計分析（補回縱軸 Market Cap 與橫軸 ROE / GM / NPM） -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="quant">
                     <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Python OLS</span>
                         <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
-                            <!-- 座標軸 -->
-                            <line x1="28" y1="86" x2="214" y2="86" stroke="#A1A1AA" stroke-width="1"/>
-                            <line x1="28" y1="22" x2="28" y2="86" stroke="#A1A1AA" stroke-width="1"/>
+                            <!-- 縱軸與橫軸 -->
+                            <line x1="42" y1="22" x2="42" y2="82" stroke="#A1A1AA" stroke-width="1"/>
+                            <line x1="42" y1="82" x2="214" y2="82" stroke="#A1A1AA" stroke-width="1"/>
+                            <!-- 縱軸標註 Market Cap -->
+                            <text x="27" y="52" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B" transform="rotate(-90 27 52)">Market Cap</text>
+                            <!-- 橫軸標註 ROE / GM / NPM -->
+                            <text x="128" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">ROE / GM / NPM</text>
                             <!-- 信賴區間帶 -->
-                            <polygon points="36,80 206,30 206,20 36,68" fill="#E4E4E7" opacity="0.55"/>
-                            <!-- 散點 -->
-                            <circle cx="50" cy="72" r="3" fill="#A1A1AA"/>
-                            <circle cx="68" cy="64" r="3" fill="#A1A1AA"/>
-                            <circle cx="88" cy="68" r="3" fill="#A1A1AA"/>
-                            <circle cx="106" cy="54" r="3.2" fill="#71717A"/>
-                            <circle cx="128" cy="50" r="3.5" fill="#52525B"/>
-                            <circle cx="152" cy="40" r="3.8" fill="#18181B"/>
-                            <circle cx="176" cy="36" r="4" fill="#18181B"/>
-                            <circle cx="196" cy="27" r="4" fill="#18181B"/>
-                            <!-- OLS 迴歸線（無黑色色塊、無 Leaders 標註） -->
-                            <line class="svg-draw" x1="36" y1="74" x2="206" y2="25" stroke="#18181B" stroke-width="1.9" stroke-linecap="round"/>
+                            <polygon points="50,79 204,35 204,21 50,65" fill="#E4E4E7" opacity="0.65"/>
+                            <!-- OLS 迴歸線 -->
+                            <line class="svg-draw" x1="50" y1="72" x2="204" y2="28" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                            <!-- 散點：中小型企業（白底黑框）與龍頭企業（實心黑點） -->
+                            <circle cx="65" cy="72" r="3.4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
+                            <circle cx="90" cy="68" r="3.4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
+                            <circle cx="112" cy="56" r="3.4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
+                            <circle cx="137" cy="40" r="3.4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
+                            <circle cx="164" cy="40" r="3.6" fill="#18181B"/>
+                            <circle cx="184" cy="33" r="3.6" fill="#18181B"/>
+                            <circle cx="200" cy="26" r="3.6" fill="#18181B"/>
                         </svg>
                     </div>
                     <div class="p-6 flex-1 flex flex-col">
@@ -729,7 +715,6 @@
                     <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">DuPont Analysis</span>
                         <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
-                            <!-- 杜邦分析樹狀圖（純白底細邊框，無黑色色塊） -->
                             <rect x="90" y="20" width="60" height="24" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
                             <text x="120" y="35" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" fill="#18181B">ROE</text>
 
@@ -748,7 +733,7 @@
                     <div class="p-6 flex-1 flex flex-col">
                         <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted mb-3">
                             <span>Spring 2023</span>
-                            <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Strategy &amp; Finance 策略與財報</span>
+                            <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Strategy &amp; Finance 策略與財務</span>
                         </div>
                         <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
                             臺灣汽車產業之財務報表分析
@@ -782,7 +767,6 @@
                     <p class="text-sm text-slate">歡迎透過電子郵件或社群平台與我聯繫，交流商業分析、投資研究與跨領域合作。</p>
                 </div>
 
-                <!-- 統一淺色邊框風格（無黑色色塊） -->
                 <div class="flex flex-wrap items-center gap-3">
                     <a href="mailto:lechiuan0414@gmail.com" class="inline-flex items-center gap-2.5 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-5 py-3 rounded-lg hover:border-ink transition-colors">
                         <i class="fas fa-envelope text-slate"></i>
@@ -824,7 +808,6 @@
 
             const selectors = ['.project-title-zh', '.project-title-en', '.project-desc-zh', '.project-desc-en'];
 
-            // 先清除舊高度
             visibleCards.forEach(card => {
                 selectors.forEach(sel => {
                     const el = card.querySelector(sel);
@@ -832,7 +815,6 @@
                 });
             });
 
-            // 僅在多欄（平板/桌機）時依列對齊
             if (window.innerWidth < 768) return;
 
             const rows = new Map();
