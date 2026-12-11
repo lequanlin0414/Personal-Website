@@ -175,7 +175,7 @@
                     <!-- 地點與學籍膠囊標籤 -->
                     <div class="inline-flex items-center gap-2 bg-white border border-hairline px-4 py-2 rounded-full shadow-2xs">
                         <i class="fas fa-location-dot text-[11px] text-muted"></i>
-                        <span class="font-sans text-xs font-medium text-ink tracking-tight">Taipei, Taiwan · NTU&#8217;26</span>
+                        <span class="font-sans text-xs font-medium text-ink tracking-tight">Taipei, Taiwan</span>
                     </div>
                 </div>
             </div>
@@ -493,9 +493,10 @@
                             <path class="svg-draw" d="M 33 47 L 55 37 L 77 44 L 99 57 L 121 53 L 143 40 L 165 70" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                             <circle cx="165" cy="70" r="2.8" fill="#18181B"/>
 
-                            <!-- 2022 垂直虛線與 Drought 標註（不重疊長條與折線） -->
-                            <line x1="165" y1="27" x2="165" y2="63" stroke="#71717A" stroke-width="1.2" stroke-dasharray="3 2.5"/>
-                            <text x="172" y="43" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#52525B">Drought</text>
+                           <!-- 2022 折角虛線指向 Drought -->
+                            <path d="M 165 63 L 165 42 L 179 42" fill="none" stroke="#71717A" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+                            <path d="M 176 39.5 L 179.5 42 L 176 44.5" fill="none" stroke="#71717A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="183" y="44.5" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#52525B">Drought</text>
 
                             <!-- 橫軸年份 2016 / 2022 -->
                             <text x="33" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#71717A">2016</text>
@@ -764,28 +765,34 @@
                 <div class="space-y-2 max-w-xl">
                     <span class="font-mono text-xs uppercase tracking-wider text-muted block">04 / GET IN TOUCH</span>
                     <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">Contact 聯絡</h2>
-                    <p class="text-sm text-slate">歡迎透過電子郵件或社群平台與我聯繫，交流商業分析、投資研究與跨領域合作。</p>
+                    <p class="text-sm text-slate">歡迎互相交流</p>
+                    <p class="text-xs sm:text-sm text-muted">Feel free to reach out and connect.</p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3">
-                    <a href="mailto:lechiuan0414@gmail.com" class="inline-flex items-center gap-2.5 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-5 py-3 rounded-lg hover:border-ink transition-colors">
-                        <i class="fas fa-envelope text-slate"></i>
-                        <span>lechiuan0414@gmail.com</span>
-                    </a>
-                    <a href="https://github.com/lequanlin0414" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg hover:border-ink transition-colors">
-                        <i class="fab fa-github text-slate"></i>
-                        <span>GitHub</span>
-                    </a>
-                    <span title="LinkedIn" class="inline-flex items-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg">
-                        <i class="fab fa-linkedin text-slate"></i>
-                        <span>LinkedIn</span>
-                    </span>
-                    <a href="https://www.instagram.com/le.c__414/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg hover:border-ink transition-colors">
-                        <i class="fab fa-instagram text-slate"></i>
-                        <span>Instagram</span>
-                    </a>
+                <div class="flex flex-col gap-3 w-full lg:w-auto">
+                    <!-- 第一行：Email + GitHub -->
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
+                        <a href="mailto:lechiuan0414@gmail.com" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-5 py-3 rounded-lg hover:border-ink transition-colors">
+                            <i class="fas fa-envelope text-slate"></i>
+                            <span>lechiuan0414@gmail.com</span>
+                        </a>
+                        <a href="https://github.com/lequanlin0414" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-5 py-3 rounded-lg hover:border-ink transition-colors">
+                            <i class="fab fa-github text-slate"></i>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                    <!-- 第二行：LinkedIn + Instagram（左右切齊第一行寬度） -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <span title="LinkedIn" class="inline-flex items-center justify-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg">
+                            <i class="fab fa-linkedin text-slate"></i>
+                            <span>LinkedIn</span>
+                        </span>
+                        <a href="https://www.instagram.com/le.c__414/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg hover:border-ink transition-colors">
+                            <i class="fab fa-instagram text-slate"></i>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
                 </div>
-            </div>
         </section>
     </main>
 
