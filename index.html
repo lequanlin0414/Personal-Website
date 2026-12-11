@@ -348,8 +348,8 @@
                             <path d="M 24 44 C 85 50, 150 60, 214 68" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-dasharray="4 3"/>
                             <path class="svg-draw" d="M 24 78 C 82 72, 138 46, 214 26" fill="none" stroke="#18181B" stroke-width="2.3" stroke-linecap="round"/>
                             <circle cx="214" cy="26" r="3.2" fill="#18181B"/>
-                            <text x="136" y="18" text-anchor="start" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#18181B">ARPU ↑</text>
-                            <text x="136" y="79" text-anchor="start" font-family="JetBrains Mono" font-size="7.8" fill="#71717A">Hardware ↓</text>
+                            <text x="184" y="20" text-anchor="end" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#18181B">ARPU ↑</text>
+                            <text x="184" y="79" text-anchor="end" font-family="JetBrains Mono" font-size="7.8" fill="#71717A">Hardware ↓</text>
                             <text x="22" y="98" font-family="JetBrains Mono" font-size="7.5" fill="#71717A">FY16</text>
                             <text x="216" y="98" text-anchor="end" font-family="JetBrains Mono" font-size="7.5" fill="#71717A">FY25</text>
                         </svg>
@@ -382,45 +382,48 @@
                 <!-- 2. 消費趨勢分析與產品提案 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="product">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
-                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Consumer Insights</span>
+                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Design Thinking</span>
                         <svg viewBox="0 0 280 124" class="w-full h-full overflow-visible">
                             <!-- 左：復古掌機 (Retro Revival) -->
-                            <rect x="16" y="26" width="58" height="36" rx="7" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
-                            <rect x="24" y="32" width="24" height="13" rx="2" fill="#E4E4E7" stroke="#18181B" stroke-width="1.2"/>
-                            <line x1="28" y1="53" x2="38" y2="53" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
-                            <line x1="33" y1="48" x2="33" y2="58" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
-                            <circle cx="57" cy="49" r="2.6" fill="#18181B"/>
-                            <circle cx="64" cy="54" r="2.6" fill="#18181B"/>
+                            <rect x="14" y="28" width="58" height="36" rx="7" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                            <rect x="22" y="34" width="24" height="13" rx="2" fill="#E4E4E7" stroke="#18181B" stroke-width="1.2"/>
+                            <line x1="26" y1="55" x2="36" y2="55" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="31" y1="50" x2="31" y2="60" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="55" cy="51" r="2.6" fill="#18181B"/>
+                            <circle cx="62" cy="56" r="2.6" fill="#18181B"/>
 
-                            <!-- 銜接虛線 1（停在邊框外側，不穿過手機） -->
-                            <line x1="77" y1="44" x2="101" y2="44" stroke="#A1A1AA" stroke-width="1.6" stroke-dasharray="4 3"/>
+                            <!-- 加號 (+) -->
+                            <line x1="82.5" y1="46" x2="91.5" y2="46" stroke="#71717A" stroke-width="1.6" stroke-linecap="round"/>
+                            <line x1="87" y1="41.5" x2="87" y2="50.5" stroke="#71717A" stroke-width="1.6" stroke-linecap="round"/>
 
-                            <!-- 中：禁用手機 (Deliberate Disconnect) -->
-                            <rect x="104" y="18" width="32" height="52" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
-                            <rect x="109" y="25" width="22" height="38" rx="1.5" fill="#E4E4E7"/>
-                            <line x1="100" y1="63" x2="140" y2="25" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+                            <!-- 中：手機畫面顯示斷線 (Deliberate Disconnect) -->
+                            <rect x="102" y="20" width="34" height="52" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                            <line x1="115" y1="23.5" x2="123" y2="23.5" stroke="#A1A1AA" stroke-width="1.1" stroke-linecap="round"/>
+                            <rect x="106" y="27" width="26" height="39" rx="2" fill="#F6F5F0" stroke="#D4D4D8" stroke-width="0.9"/>
+                            <!-- 螢幕內斷線圖示（無斜線） -->
+                            <path d="M 111 40 Q 119 33.5 127 40" fill="none" stroke="#A1A1AA" stroke-width="1.3" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>
+                            <path d="M 114.5 44.5 Q 119 40.8 123.5 44.5" fill="none" stroke="#A1A1AA" stroke-width="1.3" stroke-linecap="round"/>
+                            <path d="M 117.2 47.7 L 120.8 51.3 M 120.8 47.7 L 117.2 51.3" stroke="#18181B" stroke-width="1.3" stroke-linecap="round"/>
+                            <text x="119" y="61" text-anchor="middle" font-family="JetBrains Mono" font-size="6.2" font-weight="600" fill="#52525B">OFF</text>
 
-                            <!-- 銜接虛線 2 + 箭頭 -->
-                            <line x1="139" y1="44" x2="164" y2="44" stroke="#A1A1AA" stroke-width="1.6" stroke-dasharray="4 3"/>
-                            <path d="M 161 40.5 L 165 44 L 161 47.5" fill="none" stroke="#71717A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- 等號 (=) -->
+                            <line x1="146.5" y1="43.8" x2="155.5" y2="43.8" stroke="#71717A" stroke-width="1.6" stroke-linecap="round"/>
+                            <line x1="146.5" y1="48.2" x2="155.5" y2="48.2" stroke="#71717A" stroke-width="1.6" stroke-linecap="round"/>
 
-                            <!-- 右：OFFLii 概念裝置 -->
-                            <rect x="168" y="14" width="92" height="62" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.7"/>
-                            <rect x="178" y="21" width="72" height="36" rx="5" fill="#F6F5F0" stroke="#18181B" stroke-width="1.3"/>
-                            <path d="M 199 44 L 199 32 L 206 26 L 210 31 L 218 31 L 222 26 L 229 32 L 229 44 Q 214 52 199 44 Z" fill="#E4E4E7" stroke="#18181B" stroke-width="1.4" stroke-linejoin="round"/>
-                            <circle cx="209" cy="38" r="2.2" fill="#18181B"/>
-                            <circle cx="219" cy="38" r="2.2" fill="#18181B"/>
+                            <!-- 右：OFFLii 概念裝置 (Product Concept) -->
+                            <rect x="166" y="16" width="96" height="60" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.7"/>
+                            <rect x="176" y="23" width="76" height="34" rx="5" fill="#F6F5F0" stroke="#18181B" stroke-width="1.3"/>
+                            <path d="M 199 45 L 199 33 L 206 27 L 210 32 L 218 32 L 222 27 L 229 33 L 229 45 Q 214 53 199 45 Z" fill="#E4E4E7" stroke="#18181B" stroke-width="1.4" stroke-linejoin="round"/>
+                            <circle cx="209" cy="39" r="2.2" fill="#18181B"/>
+                            <circle cx="219" cy="39" r="2.2" fill="#18181B"/>
                             <text x="214" y="69" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#18181B">OFFLii</text>
 
-                            <!-- 三組下方標籤統一基線對齊 -->
-                            <text x="45" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Retro</text>
-                            <text x="45" y="100" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Revival</text>
-                            <text x="120" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Deliberate</text>
-                            <text x="120" y="100" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Disconnect</text>
-                            <text x="214" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Product Concept</text>
-
-                            <!-- 底部註解 -->
-                            <text x="140" y="117" text-anchor="middle" font-family="Noto Sans TC" font-size="6.4" fill="#71717A">產品概念插圖，非實際產品外觀</text>
+                            <!-- 下方標籤對齊 -->
+                            <text x="43" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Retro</text>
+                            <text x="43" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Revival</text>
+                            <text x="119" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Deliberate</text>
+                            <text x="119" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Disconnect</text>
+                            <text x="214" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Product Concept</text>
                         </svg>
                     </div>
                     <div class="p-6 flex-1 flex flex-col">
@@ -484,7 +487,6 @@
 
                             <!-- 路徑說明字（避開曲線，零重疊） -->
                             <text x="128" y="30" text-anchor="middle" font-family="JetBrains Mono" font-size="7.6" font-weight="600" fill="#18181B">Export Shift</text>
-                            <text x="142" y="61" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#71717A">Cold Chain</text>
 
                             <!-- 右側雙節點（垂直對齊） -->
                             <circle cx="198" cy="34" r="6" fill="#18181B"/>
@@ -554,7 +556,7 @@
 
                             <!-- 底部標籤統一基線 -->
                             <text x="34" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" fill="#71717A">2016</text>
-                            <text x="214" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" fill="#52525B">2022 · Climate Shock</text>
+                            <text x="214" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" fill="#52525B">2022</text>
                         </svg>
                     </div>
                     <div class="p-6 flex-1 flex flex-col">
@@ -664,7 +666,7 @@
                 <!-- 6. MeLink：臺大校園社交媒合平台開發企畫 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="product">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
-                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Product Design</span>
+                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">User Solution</span>
                         <svg viewBox="0 0 280 124" class="w-full h-full overflow-visible">
                             <!-- 左卡片：MEAL -->
                             <rect x="16" y="18" width="92" height="90" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
@@ -727,7 +729,7 @@
                 <!-- 7. 美國女性就業與勞動力參與率展望 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="economics">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
-                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">OECD Benchmark</span>
+                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Labor Economics</span>
                         <svg viewBox="0 0 280 124" class="w-full h-full overflow-visible">
                             <!-- 水平參考格線 -->
                             <line x1="18" y1="28" x2="262" y2="28" stroke="#E4E4E7" stroke-width="0.75"/>
