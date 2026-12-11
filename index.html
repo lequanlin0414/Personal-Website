@@ -90,7 +90,89 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="selection:bg-ink selection:text-white">
+<body class="overflow-hidden selection:bg-ink selection:text-white">
+
+    <!-- ==================== 0. 全螢幕極簡角色探頭開場導入層（點擊任意處進入） ==================== -->
+    <div id="intro-overlay" role="button" tabindex="0" aria-label="Click anywhere to enter website" class="fixed inset-0 z-[100] bg-paper swiss-bg flex flex-col items-center justify-center px-6 cursor-pointer select-none">
+        <div class="w-full max-w-md flex flex-col items-center">
+            <!-- 問候對話框 -->
+            <div id="intro-bubble" class="relative bg-white border-[1.5px] border-ink rounded-2xl px-6 py-4 shadow-sm mb-3 text-center opacity-0">
+                <p class="font-display font-bold text-base sm:text-lg text-ink tracking-tight">Welcome to Le-Chiuan’s Space.</p>
+                <p class="text-xs sm:text-sm text-slate mt-0.5">歡迎來到林樂全的個人網站</p>
+                <!-- 對話框底部尖角 -->
+                <span class="w-3.5 h-3.5 bg-white border-r-[1.5px] border-b-[1.5px] border-ink rotate-45 absolute -bottom-[8px] left-1/2 -translate-x-1/2"></span>
+            </div>
+
+            <!-- 手繪極簡小角色探頭區域 -->
+            <div class="relative w-64 h-44 flex items-end justify-center">
+                <svg viewBox="0 0 240 165" class="w-full h-full overflow-visible">
+                    <defs>
+                        <!-- 裁切底線以下區域，營造探頭效果 -->
+                        <clipPath id="intro-stage-clip">
+                            <rect x="0" y="0" width="240" height="148"/>
+                        </clipPath>
+                    </defs>
+
+                    <g clip-path="url(#intro-stage-clip)">
+                        <g id="intro-character">
+                            <!-- 暖黃色驚喜光芒 -->
+                            <g id="intro-sparkles" stroke="#EAB308" stroke-width="2.8" stroke-linecap="round">
+                                <line class="intro-spark" x1="94" y1="28" x2="86" y2="17"/>
+                                <line class="intro-spark" x1="120" y1="22" x2="120" y2="9"/>
+                                <line class="intro-spark" x1="146" y1="28" x2="154" y2="17"/>
+                            </g>
+
+                            <!-- 身體與襯衫領口 -->
+                            <path d="M 76 154 C 78 122, 96 112, 120 112 C 144 112, 162 122, 164 154 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M 107 113 L 114 126 L 120 118 L 126 126 L 133 113" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- 右側揮手小手臂 -->
+                            <g id="intro-hand">
+                                <path d="M 157 126 C 173 119, 182 106, 179 94 C 177 88, 169 89, 167 96 C 165 103, 160 110, 152 115" fill="#FFFFFF" stroke="#18181B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+
+                            <!-- 左右耳朵 -->
+                            <circle cx="85" cy="79" r="7.5" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+                            <circle cx="155" cy="79" r="7.5" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+
+                            <!-- 臉龐輪廓 -->
+                            <path d="M 87 76 C 87 52, 102 42, 120 42 C 138 42, 153 52, 153 76 C 153 98, 139 112, 120 112 C 101 112, 87 98, 87 76 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/>
+
+                            <!-- 旁分短髮 -->
+                            <path d="M 85 73 C 83 51, 98 37, 122 37 C 144 37, 157 50, 155 73 C 149 62, 141 59, 134 61 C 127 55, 114 55, 105 63 C 97 61, 90 65, 85 73 Z" fill="#18181B" stroke="#18181B" stroke-width="2.4" stroke-linejoin="round"/>
+
+                            <!-- 臉頰淡紅暈 -->
+                            <ellipse cx="101" cy="87" rx="5" ry="2.8" fill="#F4A261" opacity="0.35"/>
+                            <ellipse cx="139" cy="87" rx="5" ry="2.8" fill="#F4A261" opacity="0.35"/>
+
+                            <!-- 豆豆眼（含眨眼動態） -->
+                            <g id="intro-eyes">
+                                <circle cx="108" cy="80" r="2.7" fill="#18181B"/>
+                                <circle cx="132" cy="80" r="2.7" fill="#18181B"/>
+                            </g>
+
+                            <!-- 微笑嘴角 -->
+                            <path d="M 115 90 Q 120 95 125 90" fill="none" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
+                        </g>
+                    </g>
+
+                    <!-- 角色探頭底線 -->
+                    <line x1="36" y1="148" x2="204" y2="148" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- 點擊任意處進入提示 -->
+            <div id="intro-prompt" class="mt-5 inline-flex items-center gap-2 font-mono text-xs text-muted tracking-wide opacity-0">
+                <span>Click anywhere to enter · 點擊任意處進入</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右下角重播開場動畫小按鈕 -->
+    <button id="replay-intro-btn" onclick="replayIntro()" title="Replay Intro Animation" class="hidden fixed bottom-5 right-5 z-40 items-center gap-1.5 bg-white/90 backdrop-blur-sm text-slate hover:text-ink border border-hairline hover:border-ink px-3 py-2 rounded-full text-[11px] font-mono shadow-sm transition-all">
+        <i class="fas fa-rotate-left text-[10px]"></i>
+        <span>Replay Intro</span>
+    </button>
 
     <!-- ==================== 1. 頂部極簡導覽列 ==================== -->
     <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
@@ -348,6 +430,7 @@
                             <path d="M 24 44 C 85 50, 150 60, 214 68" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-dasharray="4 3"/>
                             <path class="svg-draw" d="M 24 78 C 82 72, 138 46, 214 26" fill="none" stroke="#18181B" stroke-width="2.3" stroke-linecap="round"/>
                             <circle cx="214" cy="26" r="3.2" fill="#18181B"/>
+                            <!-- ARPU ↑ 與 Hardware ↓ 右緣對齊 -->
                             <text x="184" y="20" text-anchor="end" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#18181B">ARPU ↑</text>
                             <text x="184" y="79" text-anchor="end" font-family="JetBrains Mono" font-size="7.8" fill="#71717A">Hardware ↓</text>
                             <text x="22" y="98" font-family="JetBrains Mono" font-size="7.5" fill="#71717A">FY16</text>
@@ -366,8 +449,8 @@
                             Strategic and Financial Analysis of PlayStation
                         </p>
                         <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
-                            <p class="project-desc-zh justified-text">本專案以 Sony 歷年財報與營運資料為基礎，分析 PlayStation 如何從硬體銷售逐步轉向以數位服務與平台變現為核心的商業模式。透過營收結構、數位下載比例、ARPU 與第一方軟體市佔率等指標，我進一步拆解 PlayStation 的三大策略主軸：全面數位化、平台變現效率與產品生命週期管理，並針對其未來 3 至 5 年的發展提出前瞻策略推演。</p>
-                            <p class="project-desc-en justified-text text-muted" lang="en">This project uses Sony’s historical financial and operating data to analyze PlayStation’s shift from a hardware-driven business toward a platform-centered model built on digital services and monetization. I examined indicators including revenue mix, digital download penetration, ARPU, and first-party software share to evaluate three strategic themes: digitalization, platform monetization, and product lifecycle management, concluding with strategic implications for PlayStation’s next 3–5 years.</p>
+                            <p class="project-desc-zh justified-text">本專案以 Sony 歷年財務與營運資料為基礎，分析 PlayStation 如何從硬體銷售導向逐步轉型為以數位服務與平台變現為核心的商業模式。透過營收結構、數位下載比例、MAU、ARPU 與第一方遊戲銷量佔比等指標，我深入探討數位化、平台變現效率及產品生命週期管理三大策略主軸，並針對其未來 3 至 5 年的發展提出前瞻策略推演。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">This project draws on Sony’s historical financial and operating data to examine PlayStation’s evolution from a hardware-driven business toward a platform-centered model focused on digital services and monetization. Using indicators such as revenue mix, digital download rates, MAU, ARPU, and first-party software sales share, I analyzed three strategic themes: digitalization, platform monetization, and product lifecycle management, concluding with strategic implications for PlayStation’s next 3–5 years.</p>
                         </div>
                         <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
                             <a href="PlayStation_Strategy.pdf" download="PlayStation_Strategy.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
@@ -382,7 +465,7 @@
                 <!-- 2. 消費趨勢分析與產品提案 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="product">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
-                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Design Thinking</span>
+                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Consumer Insights</span>
                         <svg viewBox="0 0 280 124" class="w-full h-full overflow-visible">
                             <!-- 左：復古掌機 (Retro Revival) -->
                             <rect x="14" y="28" width="58" height="36" rx="7" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
@@ -400,7 +483,6 @@
                             <rect x="102" y="20" width="34" height="52" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
                             <line x1="115" y1="23.5" x2="123" y2="23.5" stroke="#A1A1AA" stroke-width="1.1" stroke-linecap="round"/>
                             <rect x="106" y="27" width="26" height="39" rx="2" fill="#F6F5F0" stroke="#D4D4D8" stroke-width="0.9"/>
-                            <!-- 螢幕內斷線圖示（無斜線） -->
                             <path d="M 111 40 Q 119 33.5 127 40" fill="none" stroke="#A1A1AA" stroke-width="1.3" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>
                             <path d="M 114.5 44.5 Q 119 40.8 123.5 44.5" fill="none" stroke="#A1A1AA" stroke-width="1.3" stroke-linecap="round"/>
                             <path d="M 117.2 47.7 L 120.8 51.3 M 120.8 47.7 L 117.2 51.3" stroke="#18181B" stroke-width="1.3" stroke-linecap="round"/>
@@ -423,8 +505,7 @@
                             <text x="43" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Revival</text>
                             <text x="119" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Deliberate</text>
                             <text x="119" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Disconnect</text>
-                            <text x="214" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Product</text>
-                            <text x="214" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Concept</text>
+                            <text x="214" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="7.4" fill="#52525B">Product Concept</text>
                         </svg>
                     </div>
                     <div class="p-6 flex-1 flex flex-col">
@@ -439,8 +520,8 @@
                             Consumer Trends Analysis and Product Proposal
                         </p>
                         <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
-                            <p class="project-desc-zh justified-text">本專案針對年輕世代的消費行為進行市場調研，聚焦於「復古潮流」與「主動斷線」兩大趨勢，剖析懷舊情感溢價與數位倦怠背後的心理驅動因素。團隊進一步評估涵蓋復古娛樂裝置、護眼電子紙閱讀器與極簡通訊裝置等 15 個具代理潛力之國際品牌，並結合研究洞察提出結合實體手機鎖與電子寵物養成機制的硬體產品提案 OFFLii，完整規劃互動流程與商業模式。</p>
-                            <p class="project-desc-en justified-text text-muted" lang="en">This project examines emerging consumption trends among younger generations, focusing on Retro Revival and Deliberate Disconnect to uncover the psychological drivers behind nostalgia premiums and digital fatigue. Our team evaluated 15 international hardware brands across retro gaming, e-paper focus devices, and minimalist communication tools for distribution potential. Based on these insights, we proposed OFFLii, a physical phone-locking and virtual-pet companion device with a complete user journey and business model.</p>
+                            <p class="project-desc-zh justified-text">本專案針對年輕世代的消費行為進行市場研究，聚焦於「復古潮流」與「主動斷線」兩大趨勢，探討懷舊情感、數位倦怠與專注力需求背後的消費動機。團隊進一步評估復古娛樂裝置、電子紙閱讀與筆記裝置及極簡通訊裝置等三大類別共 15 個國際品牌的代理潛力，並將市場洞察轉化為新產品提案 OFFLii，透過實體手機使用限制與電子寵物養成的遊戲化機制，鼓勵使用者減少數位干擾，同時規劃產品互動流程與商業模式。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">This project investigates emerging consumer trends among younger generations, focusing on Retro Revival and Deliberate Disconnect to explore the motivations behind nostalgia, digital fatigue, and the desire for greater focus. Our team evaluated the distribution potential of 15 international hardware brands across retro entertainment, e-paper devices, and minimalist communication tools. Translating these insights into product innovation, we came up with OFFLii, a device that combines physical smartphone restrictions with gamified virtual-pet interactions to encourage healthier digital habits, supported by a proposed user journey and business model.</p>
                         </div>
                         <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
                             <a href="Consumer_Trends.pdf" download="Consumer_Trends.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
@@ -452,7 +533,7 @@
                     </div>
                 </article>
 
-                <!-- 3. 臺灣鳳梨產業之市場與交易分析 -->
+                <!-- 3. 臺灣鳳梨產業之市場與運銷分析 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="economics">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Supply &amp; Trade</span>
@@ -486,7 +567,7 @@
                             <path d="M 73 66 C 110 66, 134 90, 184 90" fill="none" stroke="#A1A1AA" stroke-width="1.7" stroke-dasharray="4 3" stroke-linecap="round"/>
                             <path d="M 180 86 L 185 90 L 180 94" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 
-                            <!-- 路徑說明字（避開曲線，零重疊） -->
+                            <!-- 路徑說明字 -->
                             <text x="128" y="30" text-anchor="middle" font-family="JetBrains Mono" font-size="7.6" font-weight="600" fill="#18181B">Export Shift</text>
 
                             <!-- 右側雙節點（垂直對齊） -->
@@ -503,14 +584,14 @@
                             <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Economics &amp; Policy 經濟與政策</span>
                         </div>
                         <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
-                            臺灣鳳梨產業之市場與交易分析
+                            臺灣鳳梨產業之市場與運銷分析
                         </h3>
                         <p class="project-title-en font-display font-semibold text-xs sm:text-[13px] text-slate leading-snug mb-3.5" lang="en">
-                            Market and Transaction Analysis of Taiwan's Pineapple Industry
+                            Market and Distribution Analysis of Taiwan's Pineapple Industry
                         </p>
                         <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
-                            <p class="project-desc-zh justified-text">本報告整合農業部、批發市場與貿易資料，分析臺灣鳳梨的生產集中度、季節性供需、價格與進出口結構。研究發現主要產區高度集中於南部，並進一步探討 2021 年後出口市場由中國轉向日本所帶來的供應鏈與冷鏈挑戰，呈現臺灣鳳梨產業從規模導向逐步轉向高價值與高品質市場的發展趨勢。</p>
-                            <p class="project-desc-en justified-text text-muted" lang="en">This report integrates production, wholesale-market, and trade data to examine Taiwan’s pineapple industry through regional concentration, seasonal supply and demand, pricing, and international trade. The analysis highlights the industry’s geographic concentration in southern Taiwan and explores how the post-2021 shift from China toward Japan reshaped export strategy and cold-chain requirements. The findings illustrate Taiwan’s transition toward a more value- and quality-driven agricultural supply chain.</p>
+                            <p class="project-desc-zh justified-text">本報告整合農業生產、批發市場與國際貿易資料，分析臺灣鳳梨產業的區域集中度、季節性供需、價格波動與出口市場結構。研究進一步透過實地市場調查與標準化單位價格比較，探討不同零售通路的定價差異與附加價值，並分析 2021 年後出口市場重組所帶來的品質管理與冷鏈物流挑戰。研究結果呈現臺灣鳳梨產業由產量導向逐步轉向品質、市場差異化與價值創造的發展趨勢。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">This report integrates agricultural production, wholesale-market, and international trade data to examine regional concentration, seasonal supply and demand, price fluctuations, and export patterns in Taiwan’s pineapple industry. Combining field research with standardized unit-price comparisons, the analysis evaluates pricing disparities and added value across various retail channels. It also examines how the restructuring of export markets after 2021 reshaped quality management and cold-chain requirements, highlighting the industry’s transition toward quality, market differentiation, and value creation.</p>
                         </div>
                         <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
                             <a href="Pineapple.pdf" download="Pineapple.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
@@ -522,7 +603,7 @@
                     </div>
                 </article>
 
-                <!-- 4. 巴拉圭之農業發展 -->
+                <!-- 4. 巴拉圭之農業發展與結構轉型 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="economics">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Macro &amp; Climate</span>
@@ -555,7 +636,7 @@
                             <path d="M 223 29.5 L 226.5 32 L 223 34.5" fill="none" stroke="#71717A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                             <text x="230" y="34.5" font-family="JetBrains Mono" font-size="7.6" font-weight="600" fill="#18181B">Drought</text>
 
-                            <!-- 底部標籤統一基線 -->
+                            <!-- 底部年份對齊長條 -->
                             <text x="34" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" fill="#71717A">2016</text>
                             <text x="214" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" fill="#52525B">2022</text>
                         </svg>
@@ -566,14 +647,14 @@
                             <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Economics &amp; Policy 經濟與政策</span>
                         </div>
                         <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
-                            巴拉圭之農業發展
+                            巴拉圭之農業發展與結構轉型
                         </h3>
                         <p class="project-title-en font-display font-semibold text-xs sm:text-[13px] text-slate leading-snug mb-3.5" lang="en">
-                            Agricultural Development in Paraguay
+                            Agricultural Development and Structural Transformation in Paraguay
                         </p>
                         <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
-                            <p class="project-desc-zh justified-text">本報告從生產力、土地結構與氣候風險三個面向分析巴拉圭農業的長期轉型。研究發現，大豆與牛肉出口雖帶動生產效率提升，但高度集中的土地分配與對氣候的敏感度也增加了產業與總體經濟風險。基於分析結果，我進一步提出土地產權正式化、氣候韌性基礎建設與作物多元化等政策建議。</p>
-                            <p class="project-desc-en justified-text text-muted" lang="en">This report examines Paraguay’s agricultural transformation through productivity growth, land structure, and climate vulnerability. While soybean and beef exports have supported strong gains in agricultural efficiency, the analysis also identifies structural risks arising from concentrated land ownership and high exposure to climate shocks. Based on these findings, I developed policy recommendations focused on land-tenure formalization, climate-resilient infrastructure, and crop diversification.</p>
+                            <p class="project-desc-zh justified-text">本報告從產業結構、勞動生產力、全要素生產力與投入要素等面向，分析巴拉圭以大豆與牛肉出口為核心的農業轉型。研究探討機械化、技術採用及資本投入如何推動農業生產力成長，同時辨識土地分配高度集中、資源密集型生產與氣候衝擊所帶來的結構性及總體經濟風險。基於分析結果，團隊提出土地產權正式化、氣候韌性基礎建設及作物多元化等政策建議。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">This report examines Paraguay’s agricultural transformation through structural change, labor productivity, total factor productivity (TFP), and input dynamics. It explores how mechanization, technology adoption, and capital investment have supported productivity growth in an agricultural economy centered on soybean and beef exports. The analysis also identifies structural and macroeconomic risks associated with concentrated land ownership, resource-intensive production, and climate shocks. Based on these findings, our team proposed policy recommendations focused on land tenure formalization, climate-resilient infrastructure, and crop diversification.</p>
                         </div>
                         <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
                             <a href="Paraguay.pdf" download="Paraguay_Report.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
@@ -585,7 +666,7 @@
                     </div>
                 </article>
 
-                <!-- 5. 標普 500 行業子指數之指數增強策略 -->
+                <!-- 5. 標普 500 產業指數之指數增強策略 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="quant">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Sector Rotation</span>
@@ -645,14 +726,14 @@
                             <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Quant &amp; Statistics 量化與統計</span>
                         </div>
                         <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
-                            標普 500 行業子指數之指數增強策略
+                            標普 500 產業指數之指數增強策略
                         </h3>
                         <p class="project-title-en font-display font-semibold text-xs sm:text-[13px] text-slate leading-snug mb-3.5" lang="en">
                             Enhanced Index Strategy Based on S&amp;P 500 Sub-Indices
                         </p>
                         <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
-                            <p class="project-desc-zh justified-text">本專案探討總體經濟指標與標普 500 各行業子指數之間的連動關係，並以此建立指數增強策略。研究透過 CPI、聯邦基金利率與美元指數等總體因子，分析不同產業對經濟環境變化的敏感度，並結合歷史相關係數與標準化因子建立產業評分機制。進一步比較不同的資產配置與權重方法，以篩選在不同總體經濟環境下具備相對優勢的產業組合，建立動態的行業輪動策略。</p>
-                            <p class="project-desc-en justified-text text-muted" lang="en">This project investigates how macroeconomic indicators relate to S&amp;P 500 industry sub-indices and uses those relationships to develop an enhanced index strategy. I analyzed sector sensitivity to changes in the Consumer Price Index, Federal Funds Rate, and U.S. Dollar Index, then combined historical correlations with standardized macro factors to build a sector-scoring framework. I compared several allocation and weighting methods to identify sectors that may be better positioned across different macroeconomic environments and implement systematic sector rotation.</p>
+                            <p class="project-desc-zh justified-text">本專案運用 Bloomberg 歷史市場與總體經濟資料，分析標普 500 各產業指數對通膨、利率及美元匯率變動的敏感度。透過落後期相關分析與總體因子標準化，我建立多因子產業評分模型，依據不同經濟環境動態篩選具相對優勢的產業。研究以 2006 至 2025 年的歷史資料進行回測，比較等權重、評分權重、逆波動率權重及混合權重策略，並透過年化報酬率、波動率與最大回撤評估各配置方法的風險與報酬特性。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">Using historical market and macroeconomic data from Bloomberg, this project examines the sensitivity of S&amp;P 500 sector indices to changes in inflation, interest rates, and the U.S. dollar. I developed a multi-factor sector-scoring framework by combining lagged correlations with standardized macroeconomic indicators to identify relatively favorable sectors under changing economic conditions. Using historical data from 2006 to 2025, I backtested equal, score-based, inverse-volatility, and hybrid weighting strategies, evaluating their risk-return characteristics through annualized returns, volatility, and maximum drawdown.</p>
                         </div>
                         <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
                             <a href="9M_Strategy.pdf" download="9M_Strategy.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
@@ -664,16 +745,15 @@
                     </div>
                 </article>
 
-                <!-- 6. MeLink：臺大校園社交媒合平台開發企畫 -->
+                <!-- 6. MeLink：臺大校園社交媒合平台開發企劃 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="product">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
-                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">User Solution</span>
+                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Problem Solving</span>
                         <svg viewBox="0 0 280 124" class="w-full h-full overflow-visible">
                             <!-- 左卡片：MEAL -->
                             <rect x="16" y="18" width="92" height="90" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
                             <text x="62" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" font-weight="700" fill="#18181B">MEAL</text>
                             <rect x="25" y="39" width="74" height="36" rx="5" fill="#F6F5F0" stroke="#D4D4D8" stroke-width="1"/>
-                            <!-- 三位人物圖示 -->
                             <g fill="#71717A">
                                 <circle cx="42" cy="51" r="4.3"/>
                                 <path d="M 35 67 Q 42 58 49 67 Z"/>
@@ -708,14 +788,14 @@
                             <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Product &amp; Innovation 產品與創新</span>
                         </div>
                         <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
-                            MeLink：臺大校園社交媒合平台開發企畫
+                            MeLink：臺大校園社交媒合平台開發企劃
                         </h3>
                         <p class="project-title-en font-display font-semibold text-xs sm:text-[13px] text-slate leading-snug mb-3.5" lang="en">
                             MeLink: A Social Connection Platform for NTU Students
                         </p>
                         <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
-                            <p class="project-desc-zh justified-text">本專案為臺大「打造未來領袖」課程的校園創新實踐計畫。針對學生在校園社交中常見的「難開口、難揪人、難找到適合對象」等痛點，我們開發 MeLink，整合「揪團吃飯（Meal）」與「話題聊天（Message）」兩項核心功能，鼓勵學生從線上互動走向線下見面，希望提升校園中的連結感與互動意願。</p>
-                            <p class="project-desc-en justified-text text-muted" lang="en">Developed as a campus innovation project for NTU’s Building Future Leaders course, MeLink addresses common social barriers among students, including difficulty starting conversations, organizing gatherings, and finding compatible peers. The platform combines two core features—Meal and Message—to encourage students to move from online interaction to in-person connection and foster a more connected campus community.</p>
+                            <p class="project-desc-zh justified-text">本專案為臺大「打造未來領袖」課程的校園創新實踐計畫。透過文獻研究、學輔中心訪談與學生社群留言分析，團隊辨識校園人際互動中的社交障礙、孤獨感與陪伴需求，並將使用者洞察轉化為 MeLink 平台原型設計。平台整合「揪團吃飯」(Meal) 與「話題聊天」(Message) 兩項核心功能，透過興趣導向的媒合與半匿名互動機制，降低社交門檻，鼓勵學生從線上交流走向實體連結。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">Developed as a campus innovation project for NTU’s Building Future Leaders course, MeLink addresses social barriers, loneliness, and unmet needs for companionship among university students. Through literature reviews, interviews with the university’s student counseling and support center, and analysis of student social media discussions, our team translated user insights into a platform prototype. Combining two core features, Meal and Message, MeLink uses interest-based matching and semi-anonymous interactions to lower social barriers and encourage students to build meaningful in-person connections.</p>
                         </div>
                         <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
                             <a href="MeLink_Report.pdf" download="MeLink_Report.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
@@ -727,7 +807,7 @@
                     </div>
                 </article>
 
-                <!-- 7. 美國女性就業與勞動力參與率展望 -->
+                <!-- 7. 美國女性勞動力參與率之經濟與政策分析 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="economics">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Labor Economics</span>
@@ -765,14 +845,14 @@
                             <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Economics &amp; Policy 經濟與政策</span>
                         </div>
                         <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
-                            美國女性就業與勞動力參與率展望
+                            美國女性勞動力參與率之經濟與政策分析
                         </h3>
                         <p class="project-title-en font-display font-semibold text-xs sm:text-[13px] text-slate leading-snug mb-3.5" lang="en">
-                            The Outlook for Women's Employment and Labor Force Participation in the United States
+                            An Economic and Policy Analysis of Women’s Labor Force Participation in the United States
                         </p>
                         <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
-                            <p class="project-desc-zh justified-text">本報告分析過去三十年間美國女性勞動力參與率停滯的原因，並比較其與其他 OECD 國家的發展差異。透過量化資料，本報告探討薪資結構、教育程度、稅制與家庭支持政策，包括育兒成本與有薪產假，如何影響女性參與勞動市場的意願與機會。</p>
-                            <p class="project-desc-en justified-text text-muted" lang="en">This report examines why women’s labor force participation in the United States has stagnated over the past three decades while rising in many other OECD countries. Using quantitative analysis, it explores how earnings structures, educational attainment, tax systems, and family-support policies—including childcare costs and paid parental leave—shape women’s participation in the labor market.</p>
+                            <p class="project-desc-zh justified-text">本報告結合勞動經濟學研究與 OECD 跨國統計資料，探討美國女性勞動力參與率在 1990 至 2019 年間成長趨緩、並逐漸落後其他 OECD 國家的原因。研究從非線性薪資結構、性別薪資差距、教育程度、家庭所得稅制與家庭支持政策等面向，分析女性勞動供給所面臨的經濟誘因與制度性障礙，並探討育兒補助、有薪育嬰假及稅制改革對促進女性就業的政策意涵。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">Drawing on labor economics research and cross-country data from the OECD, this report examines why women’s labor force participation in the United States stagnated between 1990 and 2019 while increasing across many other OECD countries. The analysis explores nonlinear earnings structures, gender wage gaps, educational attainment, household taxation, and family-support policies to identify economic incentives and institutional barriers affecting women’s labor supply. It also discusses the policy implications of childcare subsidies, paid parental leave, and tax reform for improving women’s employment outcomes.</p>
                         </div>
                         <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
                             <a href="Labor_Report.pdf" download="Labor_Report.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
@@ -784,7 +864,7 @@
                     </div>
                 </article>
 
-                <!-- 8. 臺灣水泥產業之關聯統計分析 -->
+                <!-- 8. 臺灣水泥產業獲利指標與企業市值之統計分析 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="quant">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Python OLS</span>
@@ -831,14 +911,14 @@
                             <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Quant &amp; Statistics 量化與統計</span>
                         </div>
                         <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
-                            臺灣水泥產業之關聯統計分析
+                            臺灣水泥產業獲利指標與企業市值之統計分析
                         </h3>
                         <p class="project-title-en font-display font-semibold text-xs sm:text-[13px] text-slate leading-snug mb-3.5" lang="en">
-                            Statistical Analysis of Taiwan's Cement Industry
+                            Statistical Analysis of Profitability and Market Capitalization in Taiwan's Cement Industry
                         </p>
                         <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
-                            <p class="project-desc-zh justified-text">本報告探討臺灣水泥產業中 ROE、EPS、毛利率等獲利指標與企業市值之間的關聯。研究以 Python 進行統計分析，將樣本分為龍頭公司與中小型公司，並透過相關係數熱力圖、多元線性迴歸與殘差分析比較兩類公司的差異。進一步結合公司與產業背景，解釋部分模型結果與實際市場表現之間的落差。</p>
-                            <p class="project-desc-en justified-text text-muted" lang="en">This report examines the relationship between profitability indicators such as ROE, EPS, and margins and market capitalization in Taiwan’s cement industry. Using Python, I compared market leaders with smaller cement companies through correlation heatmaps, multiple linear regression, and residual diagnostics. The analysis also incorporates company and industry context to interpret differences between model results and observed market performance.</p>
+                            <p class="project-desc-zh justified-text">本報告運用 2013 至 2022 年臺灣七家水泥企業的財務資料，探討 ROE、EPS、毛利率等獲利指標與企業市值之間的關聯。研究以 Python 進行相關分析、多元線性迴歸、模型選擇與殘差診斷，並依企業規模建立個別迴歸模型，利用 2023 年資料比較模型預測值與實際市值。研究結果顯示，不同規模企業的獲利指標與市值關聯存在差異，亦反映單純依賴財務指標進行企業估值的限制。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">Using financial data from seven Taiwanese cement companies between 2013 and 2022, this report examines the relationship between profitability indicators, including ROE, EPS, and gross profit margin, and market capitalization. Our team used Python to conduct correlation analysis, multiple linear regression, model selection, and residual diagnostics, developing separate models for market leaders and smaller firms. Model predictions were compared with observed market capitalization using 2023 data. The findings reveal differences in profitability-valuation relationships across firm sizes and highlight the limitations of relying solely on financial indicators for corporate valuation.</p>
                         </div>
                         <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
                             <a href="Statistic_Report.pdf" download="Statistic_Report.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
@@ -850,7 +930,7 @@
                     </div>
                 </article>
 
-                <!-- 9. 臺灣汽車產業之財務報表分析 -->
+                <!-- 9. 臺灣汽車產業之比較財務報表分析 -->
                 <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="strategy">
                     <div class="h-48 bg-canvas swiss-bg border-b border-hairline pt-9 pb-3 px-4 flex items-center justify-center relative">
                         <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">DuPont Analysis</span>
@@ -886,14 +966,14 @@
                             <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Strategy &amp; Finance 策略與財務</span>
                         </div>
                         <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
-                            臺灣汽車產業之財務報表分析
+                            臺灣汽車產業之比較財務報表分析
                         </h3>
                         <p class="project-title-en font-display font-semibold text-xs sm:text-[13px] text-slate leading-snug mb-3.5" lang="en">
-                            Financial Statement Analysis of Taiwan's Automotive Industry
+                            Comparative Financial Statement Analysis of Taiwan’s Automotive Industry
                         </p>
                         <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
-                            <p class="project-desc-zh justified-text">本報告比較和泰汽車與裕隆汽車 2018 至 2022 年的財務表現。透過垂直分析、水平分析、財務比率與杜邦分析，評估兩家公司在營運績效、獲利能力與償債能力上的差異，並進一步探討新冠疫情、車用晶片短缺與和泰防疫險事件等因素對財務表現的影響。</p>
-                            <p class="project-desc-en justified-text text-muted" lang="en">This report compares the financial performance of Hotai Motor and Yulon Motor from 2018 to 2022. Using vertical and horizontal analysis, financial ratios, and DuPont analysis, I evaluated differences in operating performance, profitability, and solvency and examined how the COVID-19 pandemic, semiconductor shortages, and Hotai’s pandemic-insurance losses affected their financial results.</p>
+                            <p class="project-desc-zh justified-text">本報告比較和泰汽車與裕隆汽車 2018 至 2022 年的財務表現，透過垂直分析、水平分析、財務比率及杜邦分析，評估兩家公司在獲利能力、營運效率、償債能力與財務槓桿上的差異。研究進一步探討新冠疫情、車用晶片短缺及和泰防疫險損失等因素對財務績效的影響。分析結果顯示，和泰在研究期間整體具有較穩定的獲利能力與較高的資產使用效率，並揭示兩家公司財務績效差異背後的營運與財務驅動因子。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">This report compares the financial performance of Hotai Motor and Yulon Motor from 2018 to 2022. Using vertical and horizontal analysis, financial ratios, and DuPont analysis, our team evaluated differences in profitability, operating efficiency, solvency, and financial leverage. The study also examines how the COVID-19 pandemic, automotive semiconductor shortages, and Hotai’s pandemic-related insurance losses affected financial results. The findings highlight Hotai’s generally more stable profitability and higher asset utilization efficiency, while identifying the underlying operating and financial drivers of performance differences between the two companies.</p>
                         </div>
                         <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
                             <a href="Automotive_Report.pdf" download="Automotive_Report.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
@@ -953,7 +1033,179 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
     <script>
-        // 1. 同列專案卡片的中文標題、英文標題、中文段落與英文段落自動水平對齊
+        let introOpen = true;
+        let isDismissingIntro = false;
+        let introIdleTweens = [];
+
+        // 0. 清除開場待機循環動畫
+        function killIntroIdleTweens() {
+            introIdleTweens.forEach(t => t && t.kill());
+            introIdleTweens = [];
+        }
+
+        // 1. 播放開場導入動畫（停留等待使用者點擊任意處才進入主畫面）
+        function playIntroAnimation() {
+            const overlay = document.getElementById('intro-overlay');
+            const replayBtn = document.getElementById('replay-intro-btn');
+            if (!overlay) return;
+
+            introOpen = true;
+            isDismissingIntro = false;
+            killIntroIdleTweens();
+
+            document.body.classList.add('overflow-hidden');
+            overlay.style.display = 'flex';
+            if (replayBtn) {
+                replayBtn.classList.add('hidden');
+                replayBtn.classList.remove('inline-flex');
+            }
+
+            if (typeof gsap === 'undefined') {
+                const bubble = document.getElementById('intro-bubble');
+                const prompt = document.getElementById('intro-prompt');
+                if (bubble) bubble.style.opacity = '1';
+                if (prompt) prompt.style.opacity = '1';
+                return;
+            }
+
+            gsap.killTweensOf(['#intro-overlay', '#intro-character', '#intro-bubble', '#intro-prompt', '.intro-spark', '#intro-hand', '#intro-eyes']);
+
+            gsap.set('#intro-overlay', { yPercent: 0, opacity: 1 });
+            gsap.set('#intro-character', { y: 125, opacity: 1 });
+            gsap.set('#intro-bubble', { y: 14, scale: 0.88, opacity: 0 });
+            gsap.set('#intro-prompt', { y: 8, opacity: 0 });
+            gsap.set('.intro-spark', { scale: 0, opacity: 0, transformOrigin: 'center bottom' });
+            gsap.set('#intro-hand', { rotation: 0, transformOrigin: '156px 124px' });
+            gsap.set('#intro-eyes', { scaleY: 1, transformOrigin: 'center center' });
+
+            const tl = gsap.timeline();
+            tl.to('#intro-character', {
+                y: 0,
+                duration: 0.72,
+                ease: 'back.out(1.65)'
+            })
+            .to('.intro-spark', {
+                scale: 1,
+                opacity: 1,
+                duration: 0.35,
+                stagger: 0.06,
+                ease: 'back.out(2)'
+            }, '-=0.32')
+            .to('#intro-bubble', {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.45,
+                ease: 'back.out(1.6)'
+            }, '-=0.28')
+            .to('#intro-prompt', {
+                y: 0,
+                opacity: 1,
+                duration: 0.4,
+                ease: 'power2.out'
+            }, '-=0.15')
+            .add(() => {
+                if (!introOpen || isDismissingIntro) return;
+
+                // 揮手待機動態
+                introIdleTweens.push(gsap.to('#intro-hand', {
+                    rotation: 16,
+                    duration: 0.42,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut',
+                    repeatDelay: 0.05
+                }));
+
+                // 自然眨眼動態
+                const blinkTl = gsap.timeline({ repeat: -1, repeatDelay: 2.6 });
+                blinkTl.to('#intro-eyes', { scaleY: 0.1, duration: 0.08, ease: 'power1.in' })
+                       .to('#intro-eyes', { scaleY: 1, duration: 0.1, ease: 'power1.out' });
+                introIdleTweens.push(blinkTl);
+
+                // 光芒微閃動態
+                introIdleTweens.push(gsap.to('.intro-spark', {
+                    scale: 1.12,
+                    duration: 0.75,
+                    stagger: 0.1,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut'
+                }));
+
+                // 提示文字呼吸動態
+                introIdleTweens.push(gsap.to('#intro-prompt', {
+                    opacity: 0.45,
+                    duration: 1.1,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut'
+                }));
+            });
+        }
+
+        // 2. 點擊任意處關閉開場層並進入主畫面
+        function dismissIntro() {
+            if (!introOpen || isDismissingIntro) return;
+            isDismissingIntro = true;
+            killIntroIdleTweens();
+
+            const overlay = document.getElementById('intro-overlay');
+            const replayBtn = document.getElementById('replay-intro-btn');
+
+            const finishEnter = () => {
+                introOpen = false;
+                isDismissingIntro = false;
+                if (overlay) overlay.style.display = 'none';
+                document.body.classList.remove('overflow-hidden');
+                if (replayBtn) {
+                    replayBtn.classList.remove('hidden');
+                    replayBtn.classList.add('inline-flex');
+                }
+                playHeroEntrance();
+                alignProjectCards();
+                if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+            };
+
+            if (typeof gsap === 'undefined') {
+                finishEnter();
+                return;
+            }
+
+            const exitTl = gsap.timeline({ onComplete: finishEnter });
+            exitTl.to(['#intro-bubble', '#intro-prompt'], {
+                y: -8,
+                opacity: 0,
+                duration: 0.24,
+                ease: 'power2.in'
+            })
+            .to('#intro-character', {
+                y: 120,
+                duration: 0.34,
+                ease: 'power2.in'
+            }, '-=0.14')
+            .to('#intro-overlay', {
+                yPercent: -100,
+                duration: 0.62,
+                ease: 'power3.inOut'
+            }, '-=0.12');
+        }
+
+        function replayIntro() {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            playIntroAnimation();
+        }
+
+        // 3. 首屏 Stagger 上浮進場
+        function playHeroEntrance() {
+            if (typeof gsap === 'undefined') return;
+            gsap.fromTo('.hero-anim',
+                { y: 22, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.7, stagger: 0.09, ease: 'power3.out', clearProps: 'transform' }
+            );
+        }
+
+        // 4. 同列專案卡片的中文標題、英文標題、中文段落與英文段落自動水平對齊
         function alignProjectCards() {
             const visibleCards = Array.from(document.querySelectorAll('.project-card'))
                 .filter(card => card.style.display !== 'none');
@@ -1004,7 +1256,7 @@
             });
         }
 
-        // 2. 專案分類篩選與 GSAP 過渡動畫
+        // 5. 專案分類篩選與 GSAP 過渡動畫
         function filterProjects(category) {
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 if (btn.dataset.filter === category) {
@@ -1038,10 +1290,20 @@
             });
         }
 
-        // 3. 初始化對齊與 GSAP 進場動畫
+        // 6. 初始化事件監聽、對齊與 ScrollTrigger 滾動動畫
         window.addEventListener('DOMContentLoaded', () => {
-            alignProjectCards();
+            const overlay = document.getElementById('intro-overlay');
+            if (overlay) {
+                overlay.addEventListener('click', dismissIntro);
+            }
+            window.addEventListener('keydown', (e) => {
+                if (introOpen && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
+                    e.preventDefault();
+                    dismissIntro();
+                }
+            });
 
+            alignProjectCards();
             if (document.fonts && document.fonts.ready) {
                 document.fonts.ready.then(alignProjectCards);
             }
@@ -1052,76 +1314,71 @@
                 resizeTimer = setTimeout(alignProjectCards, 120);
             });
 
-            if (typeof gsap === 'undefined') return;
-            gsap.registerPlugin(ScrollTrigger);
+            if (typeof gsap !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+                gsap.set('.hero-anim', { opacity: 0, y: 22 });
 
-            // 首屏 Stagger 上浮進場
-            gsap.from('.hero-anim', {
-                y: 22,
-                opacity: 0,
-                duration: 0.7,
-                stagger: 0.1,
-                ease: 'power3.out',
-                clearProps: 'transform'
-            });
+                // About Me & Experience 卡片進場
+                gsap.from('.about-exp-card', {
+                    scrollTrigger: {
+                        trigger: '#about-experience',
+                        start: 'top 90%',
+                        once: true
+                    },
+                    y: 22,
+                    opacity: 0,
+                    duration: 0.65,
+                    stagger: 0.12,
+                    ease: 'power2.out',
+                    clearProps: 'transform'
+                });
 
-            // About Me & Experience 卡片進場
-            gsap.from('.about-exp-card', {
-                scrollTrigger: {
-                    trigger: '#about-experience',
-                    start: 'top 90%',
-                    once: true
-                },
-                y: 22,
-                opacity: 0,
-                duration: 0.65,
-                stagger: 0.12,
-                ease: 'power2.out',
-                clearProps: 'transform'
-            });
+                // 經歷時間軸節點依序浮現
+                gsap.from('.timeline-item', {
+                    scrollTrigger: {
+                        trigger: '#experience',
+                        start: 'top 88%',
+                        once: true
+                    },
+                    x: -10,
+                    opacity: 0,
+                    duration: 0.45,
+                    stagger: 0.06,
+                    ease: 'power2.out',
+                    clearProps: 'transform'
+                });
 
-            // 經歷時間軸節點依序浮現
-            gsap.from('.timeline-item', {
-                scrollTrigger: {
-                    trigger: '#experience',
-                    start: 'top 88%',
-                    once: true
-                },
-                x: -10,
-                opacity: 0,
-                duration: 0.45,
-                stagger: 0.06,
-                ease: 'power2.out',
-                clearProps: 'transform'
-            });
+                // 專案卡片進場動畫
+                gsap.from('.project-card', {
+                    scrollTrigger: {
+                        trigger: '#projects-grid',
+                        start: 'top 90%',
+                        once: true
+                    },
+                    y: 22,
+                    opacity: 0,
+                    duration: 0.6,
+                    stagger: 0.07,
+                    ease: 'power2.out',
+                    clearProps: 'transform'
+                });
 
-            // 專案卡片進場動畫
-            gsap.from('.project-card', {
-                scrollTrigger: {
-                    trigger: '#projects-grid',
-                    start: 'top 90%',
-                    once: true
-                },
-                y: 22,
-                opacity: 0,
-                duration: 0.6,
-                stagger: 0.07,
-                ease: 'power2.out',
-                clearProps: 'transform'
-            });
+                // SVG 數據曲線繪製動畫
+                gsap.to('.svg-draw', {
+                    scrollTrigger: {
+                        trigger: '#projects-grid',
+                        start: 'top 88%',
+                        once: true
+                    },
+                    strokeDashoffset: 0,
+                    duration: 1.35,
+                    stagger: 0.1,
+                    ease: 'power2.inOut'
+                });
+            }
 
-            // SVG 數據曲線繪製動畫
-            gsap.to('.svg-draw', {
-                scrollTrigger: {
-                    trigger: '#projects-grid',
-                    start: 'top 88%',
-                    once: true
-                },
-                strokeDashoffset: 0,
-                duration: 1.35,
-                stagger: 0.1,
-                ease: 'power2.inOut'
-            });
+            // 啟動開場導入動畫（等待點擊進入）
+            playIntroAnimation();
         });
     </script>
 </body>
