@@ -761,38 +761,34 @@
 
         <!-- ==================== 6. SECTION 04: CONTACT 聯絡 ==================== -->
         <section id="contact" class="pt-16 scroll-mt-20">
-            <div class="bg-white border border-hairline rounded-2xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                <div class="space-y-2 max-w-xl">
+            <div class="bg-white border border-hairline rounded-2xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+                <div class="lg:col-span-5 space-y-2">
                     <span class="font-mono text-xs uppercase tracking-wider text-muted block">04 / GET IN TOUCH</span>
                     <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">Contact 聯絡</h2>
-                    <p class="text-sm text-slate">歡迎互相交流</p>
+                    <p class="text-sm text-slate pt-1">歡迎互相交流</p>
                     <p class="text-xs sm:text-sm text-muted">Feel free to reach out and connect.</p>
                 </div>
 
-                <div class="flex flex-col gap-3 w-full lg:w-auto">
-                    <!-- 第一行：Email + GitHub -->
-                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
-                        <a href="mailto:lechiuan0414@gmail.com" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-5 py-3 rounded-lg hover:border-ink transition-colors">
-                            <i class="fas fa-envelope text-slate"></i>
-                            <span>lechiuan0414@gmail.com</span>
-                        </a>
-                        <a href="https://github.com/lequanlin0414" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-5 py-3 rounded-lg hover:border-ink transition-colors">
-                            <i class="fab fa-github text-slate"></i>
-                            <span>GitHub</span>
-                        </a>
-                    </div>
-                    <!-- 第二行：LinkedIn + Instagram（左右切齊第一行寬度） -->
-                    <div class="grid grid-cols-2 gap-3">
-                        <span title="LinkedIn" class="inline-flex items-center justify-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg">
-                            <i class="fab fa-linkedin text-slate"></i>
-                            <span>LinkedIn</span>
-                        </span>
-                        <a href="https://www.instagram.com/le.c__414/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg hover:border-ink transition-colors">
-                            <i class="fab fa-instagram text-slate"></i>
-                            <span>Instagram</span>
-                        </a>
-                    </div>
+                <!-- 右側 7 欄：2×2 等寬瑞士網格 -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="mailto:lechiuan0414@gmail.com" class="inline-flex items-center justify-center gap-2.5 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg hover:border-ink transition-colors">
+                        <i class="fas fa-envelope text-slate"></i>
+                        <span>lechiuan0414@gmail.com</span>
+                    </a>
+                    <a href="https://github.com/lequanlin0414" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg hover:border-ink transition-colors">
+                        <i class="fab fa-github text-slate"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <span title="LinkedIn" class="inline-flex items-center justify-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg">
+                        <i class="fab fa-linkedin text-slate"></i>
+                        <span>LinkedIn</span>
+                    </span>
+                    <a href="https://www.instagram.com/le.c__414/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-canvas text-ink border border-hairline text-xs sm:text-sm font-medium px-4 py-3 rounded-lg hover:border-ink transition-colors">
+                        <i class="fab fa-instagram text-slate"></i>
+                        <span>Instagram</span>
+                    </a>
                 </div>
+            </div>
         </section>
     </main>
 
