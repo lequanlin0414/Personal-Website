@@ -1,362 +1,455 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>林樂全的個人網站</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>林樂全 Le-Chiuan Lin — Personal Website</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F6F5F0',
+                        surface: '#FFFFFF',
+                        canvas: '#FAF9F6',
+                        ink: '#18181B',
+                        slate: '#52525B',
+                        muted: '#71717A',
+                        hairline: '#E4E4E7',
+                    },
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        /* --- 全域設定 --- */
-        * { box-sizing: border-box; }
+        /* --- Swiss Editorial 全域微調 --- */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            margin: 0;
-            color: #333;
-            line-height: 1.6;
-            background-color: #fdfdfd;
-        }
-        a { text-decoration: none; color: #007bff; transition: 0.3s; }
-        a:hover { color: #0056b3; }
-
-        /* --- 排版架構 --- */
-        .container {
-            display: flex;
-            max-width: 1200px;
-            margin: 0 auto;
-            min-height: 100vh;
+            background-color: #F6F5F0;
+            color: #18181B;
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        /* --- 左側欄樣式 --- */
-        .sidebar {
-            width: 300px;
-            background-color: #f4f4f4;
-            padding: 40px 20px;
-            text-align: center;
-            flex-shrink: 0;
-            border-right: 1px solid #eee;
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            overflow-y: auto;
-        }
-        .profile-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-            border: 5px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .sidebar h1 { font-size: 1.5rem; margin: 10px 0 5px; color: #222; }
-        .sidebar p { font-size: 0.9rem; color: #666; margin-bottom: 20px; }
-        .social-links { margin-top: 20px; }
-        .social-links a {
-            font-size: 1.2rem;
-            margin: 0 8px;
-            color: #555;
-        }
-        .social-links a:hover { color: #222; }
-
-        /* --- 右側內容樣式 --- */
-        .main-content {
-            flex-grow: 1;
-            padding: 40px 60px;
-            background-color: white;
-        }
-        
-        /* 導覽列 (分頁按鈕樣式) */
-        .nav {
-            border-bottom: 1px solid #eee;
-            padding-bottom: 20px;
-            margin-bottom: 40px;
-        }
-        .nav a {
-            margin-right: 25px;
-            font-weight: bold;
-            color: #555;
-            font-size: 1.1rem;
-            cursor: pointer; /* 讓滑鼠變成手指形狀 */
-            position: relative;
-        }
-        .nav a:hover, .nav a.active { 
-            color: #007bff; 
-        }
-        /* 標示當前頁面的底線 */
-        .nav a.active::after {
-            content: '';
-            display: block;
-            width: 100%;
-            height: 3px;
-            background: #007bff;
-            position: absolute;
-            bottom: -22px;
-            left: 0;
+        /* 細微的瑞士網格點狀紋理 */
+        .swiss-bg {
+            background-image: radial-gradient(#D4D4D8 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
         }
 
-        /* 區塊樣式 */
-        /* 預設隱藏所有區塊，透過 JS 加上 active class 來顯示 */
-        .content-section { 
-            display: none; 
-            animation: fadeIn 0.5s; /* 加入淡入動畫 */
+        /* 卡片懸停質感 */
+        .editorial-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E4E4E7;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease;
         }
-        .content-section.active { display: block; }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h2 {
-            font-size: 1.8rem;
-            border-bottom: 2px solid #007bff;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            color: #222;
-        }
-        h3 { font-size: 1.2rem; margin-bottom: 5px; color: #333; }
-        .date { font-size: 0.9rem; color: #888; margin-bottom: 10px; display: block; }
-        .item { margin-bottom: 30px; }
-        ul { padding-left: 20px; color: #555; }
-
-        /* 下載按鈕樣式 */
-        .download-btn {
-            display: inline-block;
-            background-color: #007bff;
-            color: white !important;
-            padding: 10px 20px;
-            border-radius: 5px;
-            margin-top: 10px;
-            font-weight: bold;
-        }
-        .download-btn:hover {
-            background-color: #0056b3;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        .editorial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px -10px rgba(24, 24, 27, 0.08);
+            border-color: #A1A1AA;
         }
 
-
-        /* --- About Me & Projects 文字對齊設定 --- */
-        #about p,
-        #experiences li {
+        /* 中英文左右對齊 */
+        .justified-text {
             text-align: justify;
             text-justify: inter-ideograph;
-            line-height: 1.7;
             hyphens: none;
             -webkit-hyphens: none;
             -ms-hyphens: none;
             word-break: normal;
-            overflow-wrap: normal;
+            overflow-wrap: break-word;
         }
 
-        /* --- 手機版響應式 --- */
-        @media (max-width: 768px) {
-            .container { flex-direction: column; }
-            .sidebar { 
-                width: 100%; 
-                height: auto; 
-                position: relative; 
-                border-right: none;
-                border-bottom: 1px solid #eee;
-            }
-            .main-content { padding: 30px 20px; }
-            .nav { overflow-x: auto; white-space: nowrap; } /* 手機版導覽列可橫向滑動 */
+        /* SVG 線條繪製動畫初始值 */
+        .svg-draw {
+            stroke-dasharray: 420;
+            stroke-dashoffset: 420;
         }
+
+        /* 隱藏手機橫向導覽列捲軸 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body>
+<body class="selection:bg-ink selection:text-white">
 
-<div class="container">
-    <aside class="sidebar">
-        <img src="photo.jpg" alt="大頭貼" class="profile-img">
-        <h1>林樂全 Peter Lin</h1>
-        <p>國立臺灣大學 農業經濟學系<br>National Taiwan University<br>Department of Agricultural Economics</p>
-        
-        <div class="social-links">
-            <a href="mailto:lechiuan0414@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-            <a href="https://github.com/lequanlin0414" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <span title="LinkedIn" style="font-size: 1.2rem; margin: 0 8px; color: #555;"><i class="fab fa-linkedin"></i></span>
-            <a href="https://www.instagram.com/le.c__414/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <!-- ==================== 1. 頂部極簡導覽列 ==================== -->
+    <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- 左側品牌名稱（斜線與中文字與英文同深色） -->
+            <a href="#" class="font-display font-bold text-sm sm:text-base tracking-wider uppercase text-ink flex items-center gap-2.5 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-ink inline-block"></span>
+                <span>LE-CHIUAN LIN <span class="hidden sm:inline">/ 林樂全</span></span>
+            </a>
+
+            <!-- 桌機導覽錨點 -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate">
+                <a href="#about" class="hover:text-ink transition-colors">About Me 關於我</a>
+                <a href="#experience" class="hover:text-ink transition-colors">Experience 經歷</a>
+                <a href="#projects" class="hover:text-ink transition-colors">Projects 專案</a>
+                <a href="#contact" class="hover:text-ink transition-colors">Contact 聯絡</a>
+            </nav>
+
+            <!-- 右側 GitHub -->
+            <div class="flex items-center shrink-0">
+                <a href="https://github.com/lequanlin0414" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-slate transition-colors">
+                    <i class="fab fa-github text-base"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
         </div>
-    </aside>
 
-    <main class="main-content">
-        <nav class="nav">
-            <a onclick="switchTab('about')" id="nav-about" class="active">About Me</a>
-            <a onclick="switchTab('cv')" id="nav-cv">Experience</a>
-            <a onclick="switchTab('experiences')" id="nav-experiences">Projects</a>
+        <!-- 手機版橫向導覽列 -->
+        <nav class="md:hidden border-t border-hairline bg-paper/95 px-5 py-2.5 flex items-center gap-5 overflow-x-auto no-scrollbar text-xs font-medium text-slate whitespace-nowrap">
+            <a href="#about" class="hover:text-ink transition-colors">About Me 關於我</a>
+            <a href="#experience" class="hover:text-ink transition-colors">Experience 經歷</a>
+            <a href="#projects" class="hover:text-ink transition-colors">Projects 專案</a>
+            <a href="#contact" class="hover:text-ink transition-colors">Contact 聯絡</a>
         </nav>
+    </header>
 
-        <section id="about" class="content-section active">
-            <h2>關於我 About Me</h2>
-            <p>我是林樂全，畢業於國立臺灣大學農業經濟學系。我一直對不同產業與商業議題保持高度好奇。過去的學習與實習經驗涵蓋財務會計、投資研究與市場分析，也讓我逐漸養成從不同角度理解問題的習慣。</p>
-            <p>我喜歡將零散且複雜的資訊整理成清晰的架構，並透過數據分析與視覺化找出值得關注的趨勢與洞察。除此之外，我也擁有豐富的海外學習、國際交流與團隊領導經驗。這些經歷不僅提升了我的環境適應力，也讓我學會如何與不同背景的人有效溝通與合作。我也樂於探索新的領域，並從不同觀點中學習。未來，我希望能結合分析思維、商業興趣與溝通能力，在新的環境中持續學習並創造實際價值。</p>
-            <p lang="en">I am Peter Lin, a graduate of National Taiwan University with a B.S. in Agricultural Economics. I have always been curious about different industries and business topics. My academic and internship experiences have spanned finance and accounting, investment research, and market analysis, helping me develop the habit of approaching problems from multiple angles.</p>
-            <p lang="en">I enjoy organizing fragmented and complex information into clear structures and using data analysis and visualization to identify meaningful patterns and insights. Beyond analytical work, my study-abroad, cross-cultural, and leadership experiences have strengthened my adaptability and ability to collaborate with people from diverse backgrounds. I am also eager to explore new fields and learning from different perspectives. Going forward, I hope to combine analytical thinking, business curiosity, and communication to create practical value in new environments.</p>
-        </section>
+    <!-- ==================== 主容器 ==================== -->
+    <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-24">
 
-        <section id="cv" class="content-section">
-    <h2>經歷 Experience</h2>
-    
-    <div class="item">
-        <h3>完整簡歷／成績單 ｜ Full Resume／Transcript</h3>
-        <span class="date">Last Update October 2026</span>
-        
-        <div style="margin-bottom: 10px;">
-            <a href="Resume.pdf" download="PeterLin_Resume.pdf" class="download-btn">
-                <i class="fas fa-file-download"></i> Download Resume PDF
-            </a>
-        </div>
+        <!-- ==================== 2. Hero 首屏視覺區塊 ==================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center pb-14 border-b border-hairline">
+            <!-- 左側核心標語與行動按鈕 -->
+            <div class="lg:col-span-8 space-y-6">
+                <div class="hero-anim inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted bg-white border border-hairline px-3 py-1.5 rounded-md">
+                    <span>BUSINESS ANALYTICS · STRATEGIC THINKING · QUANTITATIVE RESEARCH</span>
+                </div>
 
-        <div style="margin-bottom: 10px;">
-            <a href="NTU_Transcript.pdf" download="PeterLin_NTU_Transcript.pdf" class="download-btn">
-                <i class="fas fa-file-download"></i> Download NTU Transcript PDF
-            </a>
-        </div>
+                <h1 class="hero-anim font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] text-ink leading-[1.15] tracking-[-0.025em]">
+                    Hi, I'm Le-Chiuan Lin.<br>
+                    <span class="text-slate">You can also call me Peter.</span>
+                </h1>
 
-        <div>
-            <a href="UWM_Transcript.pdf" download="PeterLin_UWM_Transcript.pdf" class="download-btn">
-                <i class="fas fa-file-download"></i> Download UWM Transcript PDF
-            </a>
-        </div>
-    </div>
-</section>
+                <div class="hero-anim space-y-1 text-base sm:text-lg text-slate max-w-2xl leading-relaxed">
+                    <p>國立臺灣大學 農業經濟學系畢業</p>
+                    <p class="text-muted text-sm sm:text-base">B.S. in Agricultural Economics, National Taiwan University</p>
+                </div>
 
-        <section id="experiences" class="content-section">
-            <h2>專案 Projects</h2>
-
-            <!-- 1. 2026 Summer (最新) -->
-            <div class="item">
-                <h3>PlayStation 策略分析：從硬體到平台的獲利轉型 ｜ PlayStation Strategic Analysis: The Platform-Driven Profit Transformation</h3>
-                <span class="date">Summer 2026</span>
-                <ul>
-                    <li>本專案以 Sony 歷年財報與營運資料為基礎，分析 PlayStation 如何從硬體銷售逐步轉向以數位服務與平台變現為核心的商業模式。透過營收結構、數位下載比例、ARPU 與第一方軟體市佔率等指標，我進一步拆解 PlayStation 的三大策略主軸：全面數位化、平台變現效率與產品生命週期管理，並針對其未來 3 至 5 年的發展提出前瞻策略推演。</li>
-                    <li lang="en">This project uses Sony’s historical financial and operating data to analyze PlayStation’s shift from a hardware-driven business toward a platform-centered model built on digital services and monetization. I examined indicators including revenue mix, digital download penetration, ARPU, and first-party software share to evaluate three strategic themes: digitalization, platform monetization, and product lifecycle management, concluding with strategic implications for PlayStation’s next 3–5 years.</li>
-                </ul>
-                <a href="PlayStation_Strategy.pdf" download="PeterLin_PlayStation_Strategy.pdf" class="download-btn">
-                    <i class="fas fa-file-pdf"></i> 下載完整報告 (Download Report)
-                </a>
+                <!-- 雙行動按鈕（統一淺色白底細邊框風格） -->
+                <div class="hero-anim pt-2 flex flex-wrap items-center gap-3.5">
+                    <a href="#about-experience" class="inline-flex items-center gap-2 bg-white text-ink border border-hairline font-medium text-sm px-6 py-3.5 rounded-lg hover:border-ink transition-all shadow-2xs">
+                        <span>Explore Me</span>
+                        <i class="fas fa-arrow-down text-xs text-muted"></i>
+                    </a>
+                    <a href="#projects" class="inline-flex items-center gap-2 bg-white text-ink border border-hairline font-medium text-sm px-6 py-3.5 rounded-lg hover:border-ink transition-all shadow-2xs">
+                        <span>View 9 Projects</span>
+                        <i class="fas fa-layer-group text-xs text-muted"></i>
+                    </a>
+                </div>
             </div>
 
-            <!-- 2. 2026 Spring -->
-            <div class="item">
-                <h3>臺灣鳳梨產業概況與交易價量分析 ｜ Taiwan Pineapple Industry Overview and Transaction Analysis </h3>
-                <span class="date">Spring 2026</span>
-                <ul>
-                    <li>本報告整合農業部、批發市場與貿易資料，分析臺灣鳳梨的生產集中度、季節性供需、價格與進出口結構。研究發現主要產區高度集中於南部，並進一步探討 2021 年後出口市場由中國轉向日本所帶來的供應鏈與冷鏈挑戰，呈現臺灣鳳梨產業從規模導向逐步轉向高價值與高品質市場的發展趨勢。</li>
-                    <li lang="en">This report integrates production, wholesale-market, and trade data to examine Taiwan’s pineapple industry through regional concentration, seasonal supply and demand, pricing, and international trade. The analysis highlights the industry’s geographic concentration in southern Taiwan and explores how the post-2021 shift from China toward Japan reshaped export strategy and cold-chain requirements. The findings illustrate Taiwan’s transition toward a more value- and quality-driven agricultural supply chain.</li>
-                </ul>
-                <a href="Pineapple.pdf" download="Pineapple.pdf" class="download-btn">
-                    <i class="fas fa-file-pdf"></i> 下載完整報告 (Download Report)
-                </a>
-            </div>
+            <!-- 右側圓形大頭貼與地點標籤 -->
+            <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-center">
+                <div class="hero-anim flex flex-col items-center">
+                    <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-white p-1.5 border border-hairline shadow-sm mb-4">
+                        <img src="photo.jpg" alt="林樂全 Le-Chiuan Lin" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';">
+                        <div id="avatar-fallback" style="display: none;" class="w-full h-full rounded-full bg-canvas swiss-bg border border-hairline flex-col items-center justify-center text-ink">
+                            <span class="font-display font-extrabold text-4xl tracking-tight">LL</span>
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-muted mt-1">Le-Chiuan Lin</span>
+                        </div>
+                    </div>
 
-            <!-- 3. 2026 Spring -->
-            <div class="item">
-                <h3>巴拉圭農業發展：大宗商品榮景與政策建議 ｜ Agricultural Development in Paraguay: Commodity Boom and Policy Recommendations</h3>
-                <span class="date">Spring 2026</span>
-                <ul>
-                    <li>本報告從生產力、土地結構與氣候風險三個面向分析巴拉圭農業的長期轉型。研究發現，大豆與牛肉出口雖帶動生產效率提升，但高度集中的土地分配與對氣候的敏感度也增加了產業與總體經濟風險。基於分析結果，我進一步提出土地產權正式化、氣候韌性基礎建設與作物多元化等政策建議。</li>
-                    <li lang="en">This report examines Paraguay’s agricultural transformation through productivity growth, land structure, and climate vulnerability. While soybean and beef exports have supported strong gains in agricultural efficiency, the analysis also identifies structural risks arising from concentrated land ownership and high exposure to climate shocks. Based on these findings, I developed policy recommendations focused on land-tenure formalization, climate-resilient infrastructure, and crop diversification.</li>
-                </ul>
-                <a href="Paraguay.pdf" download="Paraguay_Report.pdf" class="download-btn">
-                    <i class="fas fa-file-pdf"></i> 下載完整報告 (Download Report)
-                </a>
-            </div>
-
-            <!-- 4. 2026 Winter -->
-            <div class="item">
-                <h3>標普500行業子指數的指數增強策略 ｜ Enhanced Index Strategy Based on S&P 500 Sub-Index</h3>
-                <span class="date">Winter 2026</span>
-                <ul>
-                    <li>本專案探討總體經濟指標與標普 500 各行業子指數之間的連動關係，並以此建立指數增強策略。研究透過 CPI、聯邦基金利率與美元指數等總體因子，分析不同產業對經濟環境變化的敏感度，並結合歷史相關係數與標準化因子建立產業評分機制。進一步比較不同的資產配置與權重方法，以篩選在不同總體經濟環境下具備相對優勢的產業組合，建立動態的行業輪動策略。</li>
-                    <li lang="en">This project investigates how macroeconomic indicators relate to S&amp;P 500 industry sub-indices and uses those relationships to develop an enhanced index strategy. I analyzed sector sensitivity to changes in the Consumer Price Index, Federal Funds Rate, and U.S. Dollar Index, then combined historical correlations with standardized macro factors to build a sector-scoring framework. I compared several allocation and weighting methods to identify sectors that may be better positioned across different macroeconomic environments and implement systematic sector rotation.</li>
-                </ul>
-                <a href="9M_Strategy.pdf" download="9M_Strategy.pdf" class="download-btn">
-                    <i class="fas fa-file-pdf"></i> 下載完整報告 (Download Report)
-                </a>
-            </div>
-
-            <!-- 5. 2025 Fall -->
-            <div class="item">
-                <h3>MeLink：臺大校園社交媒合平台開發計畫 ｜ MeLink: A Social Connection Platform for NTU Students</h3>
-                <span class="date">Fall 2025</span>
-                <ul>
-                    <li>本專案為臺大「打造未來領袖」課程的校園創新實踐計畫。針對學生在校園社交中常見的「難開口、難揪人、難找到適合對象」等痛點，我們開發 MeLink，整合「揪團吃飯（Meal）」與「話題聊天（Message）」兩項核心功能，鼓勵學生從線上互動走向線下見面，希望提升校園中的連結感與互動意願。</li>
-                    <li lang="en">Developed as a campus innovation project for NTU’s Building Future Leaders course, MeLink addresses common social barriers among students, including difficulty starting conversations, organizing gatherings, and finding compatible peers. The platform combines two core features—Meal and Message—to encourage students to move from online interaction to in-person connection and foster a more connected campus community.</li>
-                </ul>
-                <a href="MeLink_Report.pdf" download="MeLink_Report.pdf" class="download-btn">
-                    <i class="fas fa-file-pdf"></i> 下載完整報告 (Download Report)
-                </a>
-            </div>
-
-            <!-- 6. 2024 Fall -->
-            <div class="item">
-                <h3>美國女性就業與勞動力參與率展望：與 OECD 國家之對比分析 ｜ The Outlook for Women’s Employment and Labor Force Participation: A Comparative Analysis of the United States and Other OECD Countries</h3>
-                <span class="date">Fall 2024</span>
-                <ul>
-                    <li>本報告分析過去三十年間美國女性勞動力參與率停滯的原因，並比較其與其他 OECD 國家的發展差異。透過量化資料，本報告探討薪資結構、教育程度、稅制與家庭支持政策，包括育兒成本與有薪產假，如何影響女性參與勞動市場的意願與機會。</li>
-                    <li lang="en">This report examines why women’s labor force participation in the United States has stagnated over the past three decades while rising in many other OECD countries. Using quantitative analysis, it explores how earnings structures, educational attainment, tax systems, and family-support policies—including childcare costs and paid parental leave—shape women’s participation in the labor market.</li>
-                </ul>
-                <a href="Labor_Report.pdf" download="Labor_Report.pdf" class="download-btn">
-                    <i class="fas fa-file-pdf"></i> 下載完整報告 (Download Report)
-                </a>
-            </div>
-
-            <!-- 7. 2023 Spring -->
-            <div class="item">
-                <h3>臺灣水泥產業市值與獲利指標之關聯統計分析 ｜ Statistical Analysis of the Relationship Between Market Value and Profitability Indicators in Taiwan’s Cement Industry</h3>
-                <span class="date">Fall 2023</span>
-                <ul>
-                    <li>本報告探討臺灣水泥產業中 ROE、EPS、毛利率等獲利指標與企業市值之間的關聯。研究以 Python 進行統計分析，將樣本分為龍頭公司與中小型公司，並透過相關係數熱力圖、多元線性迴歸與殘差分析比較兩類公司的差異。進一步結合公司與產業背景，解釋部分模型結果與實際市場表現之間的落差。</li>
-                    <li lang="en">This report examines the relationship between profitability indicators such as ROE, EPS, and margins and market capitalization in Taiwan’s cement industry. Using Python, I compared market leaders with smaller cement companies through correlation heatmaps, multiple linear regression, and residual diagnostics. The analysis also incorporates company and industry context to interpret differences between model results and observed market performance.</li> 
-                </ul>
-                <a href="Statistic_Report.pdf" download="Statistic_Report.pdf" class="download-btn">
-                    <i class="fas fa-file-pdf"></i> 下載完整報告 (Download Report)
-                </a>
-            </div>
-
-            <!-- 8. 2022 Spring -->
-            <div class="item">
-                <h3>臺灣汽車產業財務報表分析 ｜ Financial Statement Analysis of Taiwan's Automotive Industry</h3>
-                <span class="date">Spring 2023</span>
-                <ul>
-                    <li>本報告比較和泰汽車與裕隆汽車 2018 至 2022 年的財務表現。透過垂直分析、水平分析、財務比率與杜邦分析，評估兩家公司在營運績效、獲利能力與償債能力上的差異，並進一步探討新冠疫情、車用晶片短缺與和泰防疫險事件等因素對財務表現的影響。</li>
-                    <li lang="en">This report compares the financial performance of Hotai Motor and Yulon Motor from 2018 to 2022. Using vertical and horizontal analysis, financial ratios, and DuPont analysis, I evaluated differences in operating performance, profitability, and solvency and examined how the COVID-19 pandemic, semiconductor shortages, and Hotai’s pandemic-insurance losses affected their financial results.</li>
-                </ul>
-                <a href="Automotive_Report.pdf" download="Automotive_Report.pdf" class="download-btn">
-                    <i class="fas fa-file-pdf"></i> 下載完整報告 (Download Report)
-                </a>
+                    <!-- 地點與學籍膠囊標籤（收緊 NTU'26 單引號間距） -->
+                    <div class="inline-flex items-center gap-2 bg-white border border-hairline px-4 py-2 rounded-full shadow-2xs">
+                        <i class="fas fa-location-dot text-[11px] text-muted"></i>
+                        <span class="font-sans text-xs font-medium text-ink tracking-tight">Taipei, Taiwan · NTU&#8217;26</span>
+                    </div>
+                </div>
             </div>
         </section>
 
-    </main>
-</div>
+        <!-- ==================== 3. 核心工具與技能標籤列 ==================== -->
+        <section class="py-8 border-b border-hairline">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <span class="font-mono text-xs uppercase tracking-wider text-muted shrink-0">CORE TOOLKIT / 技術與分析工具</span>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="inline-flex items-center gap-2 bg-white border border-hairline px-3.5 py-1.5 rounded-lg text-xs font-medium text-ink">
+                        <i class="fab fa-python text-sky-600"></i> Python
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white border border-hairline px-3.5 py-1.5 rounded-lg text-xs font-medium text-ink">
+                        <i class="fas fa-chart-line text-indigo-600"></i> R
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white border border-hairline px-3.5 py-1.5 rounded-lg text-xs font-medium text-ink">
+                        <i class="fas fa-terminal text-zinc-700"></i> Bloomberg Terminal
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white border border-hairline px-3.5 py-1.5 rounded-lg text-xs font-medium text-ink">
+                        <i class="fas fa-layer-group text-rose-600"></i> Oracle ERP
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white border border-hairline px-3.5 py-1.5 rounded-lg text-xs font-medium text-ink">
+                        <i class="fas fa-table text-emerald-600"></i> Excel
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white border border-hairline px-3.5 py-1.5 rounded-lg text-xs font-medium text-ink">
+                        <i class="fas fa-chart-pie text-violet-600"></i> Data Visualization
+                    </span>
+                </div>
+            </div>
+        </section>
 
-<script>
-    function switchTab(tabId) {
-        // 1. 隱藏所有內容區塊
-        const sections = document.querySelectorAll('.content-section');
-        sections.forEach(section => {
-            section.classList.remove('active');
-        });
+        <!-- ==================== 4. SECTION 01 & 02: ABOUT ME & EXPERIENCE ==================== -->
+        <section id="about-experience" class="py-16 border-b border-hairline">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-        // 2. 移除所有導覽列按鈕的 active 狀態
-        const navLinks = document.querySelectorAll('.nav a');
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-        });
+                <!-- 左欄 (7/12): 01 / BIOGRAPHY -->
+                <div id="about" class="about-exp-card lg:col-span-7 bg-white border border-hairline rounded-2xl p-7 sm:p-9 space-y-6 scroll-mt-24">
+                    <div class="border-b border-hairline pb-4">
+                        <span class="font-mono text-xs uppercase tracking-wider text-muted block mb-1">01 / BIOGRAPHY</span>
+                        <h2 class="font-display font-bold text-2xl text-ink tracking-tight">About Me 關於我</h2>
+                    </div>
 
-        // 3. 顯示被點擊的區塊
-        document.getElementById(tabId).classList.add('active');
+                    <div class="space-y-5 text-sm sm:text-[15px] text-slate leading-[1.85]">
+                        <div class="space-y-4">
+                            <p class="justified-text">我是林樂全，畢業於國立臺灣大學農業經濟學系。我一直對不同產業與商業議題保持高度好奇。過去的學習與實習經驗涵蓋財務會計、投資研究與市場分析，也讓我逐漸養成從不同角度理解問題的習慣。</p>
+                            <p class="justified-text">我喜歡將零散且複雜的資訊整理成清晰的架構，並透過數據分析與視覺化找出值得關注的趨勢與洞察。除此之外，我也擁有豐富的海外學習、國際交流與團隊領導經驗。這些經歷不僅提升了我的環境適應力，也讓我學會如何與不同背景的人有效溝通與合作。我也樂於探索新的領域，並從不同觀點中學習。未來，我希望能結合分析思維、商業興趣與溝通能力，在新的環境中持續學習並創造實際價值。</p>
+                        </div>
 
-        // 4. 幫被點擊的按鈕加上 active 狀態 (變藍色、有底線)
-        document.getElementById('nav-' + tabId).classList.add('active');
-        
-        // 5. 畫面捲動回最上方 (優化手機體驗)
-        window.scrollTo(0, 0);
-    }
-</script>
+                        <div class="space-y-4 text-muted pt-2 border-t border-hairline/70" lang="en">
+                            <p class="justified-text">I am Le-Chiuan Lin, a graduate of National Taiwan University with a B.S. in Agricultural Economics. I have always been curious about different industries and business topics. My academic and internship experiences have spanned finance and accounting, investment research, and market analysis, helping me develop the habit of approaching problems from multiple angles.</p>
+                            <p class="justified-text">I enjoy organizing fragmented and complex information into clear structures and using data analysis and visualization to identify meaningful patterns and insights. Beyond analytical work, my study-abroad, cross-cultural, and leadership experiences have strengthened my adaptability and ability to collaborate with people from diverse backgrounds. I am also eager to explore new fields and learn from different perspectives. Going forward, I hope to combine analytical thinking, business curiosity, and communication to create practical value in new environments.</p>
+                        </div>
+                    </div>
+                </div>
 
-</body>
-</html>
+                <!-- 右欄 (5/12): 02 / TRACK RECORD -->
+                <div id="experience" class="about-exp-card lg:col-span-5 space-y-6 scroll-mt-24">
+                    <div class="bg-white border border-hairline rounded-2xl p-7 sm:p-8">
+                        <div class="border-b border-hairline pb-4 mb-6">
+                            <span class="font-mono text-xs uppercase tracking-wider text-muted block mb-1">02 / TRACK RECORD</span>
+                            <h2 class="font-display font-bold text-2xl text-ink tracking-tight">Experience 經歷</h2>
+                        </div>
+
+                        <!-- 瑞士網格垂直時間軸（上方 4 實習深色點，下方 2 學歷淺灰點） -->
+                        <ol class="relative border-l border-hairline ml-2 space-y-5">
+                            <li class="timeline-item pl-5 relative">
+                                <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                                <span class="font-mono text-[11px] text-muted block">Jul 2026 – Aug 2026</span>
+                                <h3 class="font-display font-bold text-sm text-ink leading-snug">CEO Assistant Intern 執行長特助實習生</h3>
+                                <p class="text-xs text-slate mt-0.5">Acer Gaming Inc. 宏碁遊戲</p>
+                            </li>
+                            <li class="timeline-item pl-5 relative">
+                                <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                                <span class="font-mono text-[11px] text-muted block">Jan 2026 – Feb 2026</span>
+                                <h3 class="font-display font-bold text-sm text-ink leading-snug">Investment Research Intern 投資研究實習生</h3>
+                                <p class="text-xs text-slate mt-0.5">Nine Martingale Investment Management 九鞅投資</p>
+                            </li>
+                            <li class="timeline-item pl-5 relative">
+                                <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                                <span class="font-mono text-[11px] text-muted block">Sep 2025 – Dec 2025</span>
+                                <h3 class="font-display font-bold text-sm text-ink leading-snug">Finance &amp; Accounting Intern 財務會計實習生</h3>
+                                <p class="text-xs text-slate mt-0.5">SAC Group, WPG Holdings 大聯大控股 品佳集團</p>
+                            </li>
+                            <li class="timeline-item pl-5 relative">
+                                <span class="w-2.5 h-2.5 rounded-full bg-ink border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                                <span class="font-mono text-[11px] text-muted block">Jun 2025 – Jul 2025</span>
+                                <h3 class="font-display font-bold text-sm text-ink leading-snug">Audit Intern 審計實習生</h3>
+                                <p class="text-xs text-slate mt-0.5">KPMG Taiwan 安侯建業聯合會計師事務所</p>
+                            </li>
+                            <li class="timeline-item pl-5 relative">
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                                <span class="font-mono text-[11px] text-muted block">Sep 2024 – May 2025</span>
+                                <h3 class="font-display font-bold text-sm text-ink leading-snug">Visiting Student, Dept. of Agricultural &amp; Applied Economics<br><span class="font-medium">農業與應用經濟學系 訪問學生</span></h3>
+                                <p class="text-xs text-slate mt-0.5">University of Wisconsin–Madison 威斯康辛大學麥迪遜分校</p>
+                            </li>
+                            <li class="timeline-item pl-5 relative">
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 border-2 border-white absolute -left-[5.5px] top-1.5"></span>
+                                <span class="font-mono text-[11px] text-muted block">Sep 2022 – Jun 2026</span>
+                                <h3 class="font-display font-bold text-sm text-ink leading-snug">B.S. in Agricultural Economics 農業經濟學系 學士</h3>
+                                <p class="text-xs text-slate mt-0.5">National Taiwan University 國立臺灣大學</p>
+                            </li>
+                        </ol>
+
+                        <!-- 文件下載區（統一淺色風格與相同 PDF 圖標） -->
+                        <div class="mt-7 pt-6 border-t border-hairline">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h3 class="font-display font-bold text-sm text-ink">Documents 文件下載</h3>
+                            </div>
+                            <span class="font-mono text-[11px] text-muted block mb-3.5">Last Update December 2026</span>
+
+                            <div class="space-y-2">
+                                <a href="Resume.pdf" download="LeChiuanLin_Resume.pdf" class="w-full inline-flex items-center justify-between bg-canvas text-ink border border-hairline text-xs font-medium px-4 py-2.5 rounded-lg hover:border-ink transition-colors">
+                                    <span class="inline-flex items-center gap-2"><i class="fas fa-file-pdf text-muted"></i> Resume 履歷</span>
+                                    <i class="fas fa-download text-[10px] text-muted"></i>
+                                </a>
+                                <a href="NTU_Transcript.pdf" download="LeChiuanLin_NTU_Transcript.pdf" class="w-full inline-flex items-center justify-between bg-canvas text-ink border border-hairline text-xs font-medium px-4 py-2.5 rounded-lg hover:border-ink transition-colors">
+                                    <span class="inline-flex items-center gap-2"><i class="fas fa-file-pdf text-muted"></i> NTU Transcript 臺大成績單</span>
+                                    <i class="fas fa-download text-[10px] text-muted"></i>
+                                </a>
+                                <a href="UWM_Transcript.pdf" download="LeChiuanLin_UWM_Transcript.pdf" class="w-full inline-flex items-center justify-between bg-canvas text-ink border border-hairline text-xs font-medium px-4 py-2.5 rounded-lg hover:border-ink transition-colors">
+                                    <span class="inline-flex items-center gap-2"><i class="fas fa-file-pdf text-muted"></i> UW-Madison Transcript 麥迪遜成績單</span>
+                                    <i class="fas fa-download text-[10px] text-muted"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 5. SECTION 03: PROJECTS 專案 ==================== -->
+        <section id="projects" class="py-16 border-b border-hairline scroll-mt-20">
+            <!-- 標題與中英雙語互動分類篩選器 -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-wider text-muted block mb-1.5">03 / SELECTED WORKS</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">Projects 專案</h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2" id="project-filters">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active font-sans text-xs px-3.5 py-2 rounded-lg bg-zinc-200/80 text-ink border border-ink font-semibold transition-all">
+                        All 全部 (9)
+                    </button>
+                    <button onclick="filterProjects('strategy')" data-filter="strategy" class="filter-btn font-sans text-xs px-3.5 py-2 rounded-lg bg-white text-slate border border-hairline hover:border-ink hover:text-ink transition-all">
+                        Strategy &amp; Finance 策略與財報 (2)
+                    </button>
+                    <button onclick="filterProjects('quant')" data-filter="quant" class="filter-btn font-sans text-xs px-3.5 py-2 rounded-lg bg-white text-slate border border-hairline hover:border-ink hover:text-ink transition-all">
+                        Quant &amp; Statistics 量化與統計 (2)
+                    </button>
+                    <button onclick="filterProjects('economics')" data-filter="economics" class="filter-btn font-sans text-xs px-3.5 py-2 rounded-lg bg-white text-slate border border-hairline hover:border-ink hover:text-ink transition-all">
+                        Economics &amp; Policy 經濟與政策 (3)
+                    </button>
+                    <button onclick="filterProjects('product')" data-filter="product" class="filter-btn font-sans text-xs px-3.5 py-2 rounded-lg bg-white text-slate border border-hairline hover:border-ink hover:text-ink transition-all">
+                        Product &amp; Innovation 產品與創新 (2)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3×3 滿版 Swiss Grid 專案卡片牆 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+
+                <!-- 1. PlayStation 策略與財務分析 -->
+                <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="strategy">
+                    <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
+                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Digital Transformation</span>
+                        <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
+                            <!-- 背景格線 -->
+                            <line x1="20" y1="30" x2="220" y2="30" stroke="#E4E4E7" stroke-width="0.75"/>
+                            <line x1="20" y1="58" x2="220" y2="58" stroke="#E4E4E7" stroke-width="0.75"/>
+                            <line x1="20" y1="86" x2="220" y2="86" stroke="#A1A1AA" stroke-width="1"/>
+                            <!-- 硬體銷售比例下降（虛線） -->
+                            <path d="M 24 44 C 85 50, 150 60, 214 68" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-dasharray="4 3"/>
+                            <!-- 數位平台與 ARPU 成長（實線） -->
+                            <path class="svg-draw" d="M 24 78 C 82 72, 138 46, 214 26" fill="none" stroke="#18181B" stroke-width="2.3" stroke-linecap="round"/>
+                            <circle cx="214" cy="26" r="3.2" fill="#18181B"/>
+                            <!-- ARPU 與 Hardware ↓ 左緣對齊 (x="136") -->
+                            <text x="136" y="18" text-anchor="start" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#18181B">ARPU +11.8% CAGR</text>
+                            <text x="136" y="79" text-anchor="start" font-family="JetBrains Mono" font-size="7.8" fill="#71717A">Hardware ↓</text>
+                            <text x="22" y="98" font-family="JetBrains Mono" font-size="7.5" fill="#71717A">FY16</text>
+                            <text x="216" y="98" text-anchor="end" font-family="JetBrains Mono" font-size="7.5" fill="#71717A">FY25</text>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted mb-3">
+                            <span>Summer 2026</span>
+                            <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Strategy &amp; Finance 策略與財報</span>
+                        </div>
+                        <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
+                            PlayStation 之策略與財務分析
+                        </h3>
+                        <p class="project-title-en font-display font-semibold text-xs sm:text-[13px] text-slate leading-snug mb-3.5" lang="en">
+                            Strategic and Financial Analysis of PlayStation
+                        </p>
+                        <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
+                            <p class="project-desc-zh justified-text">本專案以 Sony 歷年財報與營運資料為基礎，分析 PlayStation 如何從硬體銷售逐步轉向以數位服務與平台變現為核心的商業模式。透過營收結構、數位下載比例、ARPU 與第一方軟體市佔率等指標，我進一步拆解 PlayStation 的三大策略主軸：全面數位化、平台變現效率與產品生命週期管理，並針對其未來 3 至 5 年的發展提出前瞻策略推演。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">This project uses Sony’s historical financial and operating data to analyze PlayStation’s shift from a hardware-driven business toward a platform-centered model built on digital services and monetization. I examined indicators including revenue mix, digital download penetration, ARPU, and first-party software share to evaluate three strategic themes: digitalization, platform monetization, and product lifecycle management, concluding with strategic implications for PlayStation’s next 3–5 years.</p>
+                        </div>
+                        <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
+                            <a href="PlayStation_Strategy.pdf" download="PlayStation_Strategy.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
+                                <i class="fas fa-file-pdf text-muted text-[11px]"></i>
+                                <span>Download Report 下載報告</span>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-muted"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. 消費趨勢分析與產品提案 -->
+                <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="product">
+                    <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
+                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Consumer Insights</span>
+                        <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
+                            <!-- 兩大趨勢匯聚至產品提案（純黑白灰線框） -->
+                            <rect x="18" y="24" width="76" height="26" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.3"/>
+                            <text x="56" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" font-weight="600" fill="#18181B">Retro</text>
+
+                            <rect x="18" y="62" width="76" height="26" rx="5" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.2"/>
+                            <text x="56" y="78" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" fill="#52525B">Disconnect</text>
+
+                            <path class="svg-draw" d="M 94 37 C 118 37, 120 56, 146 56" fill="none" stroke="#18181B" stroke-width="1.5"/>
+                            <path class="svg-draw" d="M 94 75 C 118 75, 120 56, 146 56" fill="none" stroke="#71717A" stroke-width="1.4"/>
+
+                            <rect x="146" y="38" width="78" height="36" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
+                            <text x="185" y="54" text-anchor="middle" font-family="JetBrains Mono" font-size="8.8" font-weight="600" fill="#18181B">OFFLii</text>
+                            <text x="185" y="66" text-anchor="middle" font-family="JetBrains Mono" font-size="6.8" fill="#71717A">· OLLO ·</text>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted mb-3">
+                            <span>Summer 2026</span>
+                            <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">Product &amp; Innovation 產品與創新</span>
+                        </div>
+                        <h3 class="project-title-zh font-display font-bold text-base text-ink leading-snug mb-1">
+                            消費趨勢分析與產品提案
+                        </h3>
+                        <p class="project-title-en font-display font-semibold text-xs sm:text-[13px] text-slate leading-snug mb-3.5" lang="en">
+                            Consumer Trends Analysis and Product Proposal
+                        </p>
+                        <div class="space-y-3 text-xs sm:text-[13px] text-slate leading-[1.7] mb-5">
+                            <p class="project-desc-zh justified-text">本專案針對年輕世代的消費行為進行市場調研，聚焦於「復古潮流」與「主動斷線」兩大趨勢，剖析懷舊情感溢價與數位倦怠背後的心理驅動因素。團隊進一步評估涵蓋復古娛樂裝置、護眼電子紙閱讀器與極簡通訊裝置等 15 個具代理潛力之國際品牌，並結合研究洞察提出結合實體手機鎖與電子寵物養成機制的硬體產品提案 OFFLii，完整規劃互動流程與商業模式。</p>
+                            <p class="project-desc-en justified-text text-muted" lang="en">This project examines emerging consumption trends among younger generations, focusing on Retro Revival and Deliberate Disconnect to uncover the psychological drivers behind nostalgia premiums and digital fatigue. Our team evaluated 15 international hardware brands across retro gaming, e-paper focus devices, and minimalist communication tools for distribution potential. Based on these insights, we proposed OFFLii, a physical phone-locking and virtual-pet companion device with a complete user journey and business model.</p>
+                        </div>
+                        <div class="mt-auto pt-4 border-t border-hairline flex items-center justify-end">
+                            <a href="Consumer_Trends.pdf" download="Consumer_Trends.pdf" class="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink hover:underline">
+                                <i class="fas fa-file-pdf text-muted text-[11px]"></i>
+                                <span>Download Report 下載報告</span>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-muted"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. 臺灣鳳梨產業之市場與交易分析 -->
+                <article class="project-card editorial-card rounded-xl overflow-hidden flex flex-col" data-category="economics">
+                    <div class="h-44 bg-canvas swiss-bg border-b border-hairline p-5 flex items-center justify-center relative">
+                        <span class="absolute top-3 left-3 font-mono text-[10px] tracking-wider bg-white border border-hairline px-2 py-0.5 rounded text-muted">Supply &amp; Trade</span>
+                        <svg viewBox="0 0 240 104" class="w-full h-full overflow-visible">
+                            <!-- 出口轉向節點流向圖 -->
+                            <rect x="16" y="38" width="60" height="30" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.3"/>
+                            <text x="46" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" font-weight="600" fill="#18181B">TW Farm</text>
+
+                            <path class="svg-draw" d="M 76 47 C 106 47, 112 31, 140 31" fill="none" stroke="#18181B" stroke-width="1.8"/>
+                            <path d="M 76 59 C 106 59, 112 75, 140 75" fill="none" stroke="#A1A1AA" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+                            <rect x="140" y="18" width="84" height="26" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+                            <text x="182" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#18181B">Japan &gt; 90%</text>
+
+                            <rect x="140" y="62" width="84" height="26" rx="5" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.2"/>
+                            <text x="182" y="78" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" fill="#71717A">CN Shift (&lt;2%)</text>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted mb-3">
+                            <span>Spring 2026</span>
+                            <span class="font-sans text-[11px] text-ink bg-paper px-2 py-0.5 rounded border border-hairline/70">
