@@ -94,75 +94,142 @@
 
     <!-- ==================== 0. 全螢幕極簡角色探頭開場導入層（點擊任意處進入） ==================== -->
     <div id="intro-overlay" role="button" tabindex="0" aria-label="Click anywhere to enter website" class="fixed inset-0 z-[100] bg-paper swiss-bg flex flex-col items-center justify-center px-6 cursor-pointer select-none">
-        <div class="w-full max-w-md flex flex-col items-center">
-            <!-- 問候對話框 -->
-            <div id="intro-bubble" class="relative bg-white border-[1.5px] border-ink rounded-2xl px-6 py-4 shadow-sm mb-3 text-center opacity-0">
-                <p class="font-display font-bold text-base sm:text-lg text-ink tracking-tight">Welcome to Le-Chiuan’s Space.</p>
+        <div class="w-full max-w-lg flex flex-col items-center">
+            <!-- 問候對話框（已移除英文句點） -->
+            <div id="intro-bubble" class="relative bg-white border-[1.5px] border-ink rounded-2xl px-6 py-4 shadow-sm mb-2 text-center opacity-0">
+                <p class="font-display font-bold text-base sm:text-lg text-ink tracking-tight">Welcome to Le-Chiuan’s Space</p>
                 <p class="text-xs sm:text-sm text-slate mt-0.5">歡迎來到林樂全的個人網站</p>
                 <!-- 對話框底部尖角 -->
                 <span class="w-3.5 h-3.5 bg-white border-r-[1.5px] border-b-[1.5px] border-ink rotate-45 absolute -bottom-[8px] left-1/2 -translate-x-1/2"></span>
             </div>
 
-            <!-- 手繪極簡小角色探頭區域 -->
-            <div class="relative w-64 h-44 flex items-end justify-center">
-                <svg viewBox="0 0 240 165" class="w-full h-full overflow-visible">
+            <!-- 手繪極簡小角色＋周邊動態裝飾區域 -->
+            <div class="relative w-80 sm:w-[380px] h-48 flex items-end justify-center">
+                <svg viewBox="0 0 360 175" class="w-full h-full overflow-visible">
                     <defs>
-                        <!-- 裁切底線以下區域，營造探頭效果 -->
+                        <!-- 裁切底線以下區域，營造探頭與半圓軌道效果 -->
                         <clipPath id="intro-stage-clip">
-                            <rect x="0" y="0" width="240" height="148"/>
+                            <rect x="80" y="0" width="200" height="154"/>
+                        </clipPath>
+                        <clipPath id="intro-orbit-clip">
+                            <rect x="0" y="0" width="360" height="154"/>
                         </clipPath>
                     </defs>
 
+                    <!-- 背景極細虛線軌道（緩慢旋轉） -->
+                    <g clip-path="url(#intro-orbit-clip)">
+                        <circle id="intro-orbit" cx="180" cy="108" r="78" fill="none" stroke="#D4D4D8" stroke-width="1.2" stroke-dasharray="4 6" opacity="0"/>
+                    </g>
+
+                    <!-- 周邊裝飾（遠景視差層） -->
+                    <g class="intro-parallax-far">
+                        <!-- 左上空心小圓 -->
+                        <circle class="intro-deco intro-deco-float-2" cx="98" cy="30" r="3.8" fill="none" stroke="#A1A1AA" stroke-width="1.5"/>
+                        <!-- 左側暖黃小點 -->
+                        <circle class="intro-deco intro-deco-float-1" cx="90" cy="92" r="2.6" fill="#EAB308"/>
+                        <!-- 右上緩慢旋轉小加號 -->
+                        <g class="intro-deco intro-spin" stroke="#A1A1AA" stroke-width="1.5" stroke-linecap="round">
+                            <line x1="256" y1="26" x2="264" y2="26"/>
+                            <line x1="260" y1="22" x2="260" y2="30"/>
+                        </g>
+                        <!-- 右側深色小點 -->
+                        <circle class="intro-deco intro-deco-float-3" cx="272" cy="96" r="2.2" fill="#18181B"/>
+                    </g>
+
+                    <!-- 周邊裝飾（近景視差層：數據圖表、手繪雲朵與幾何星點） -->
+                    <g class="intro-parallax-near">
+                        <!-- 左側浮動 1：微型趨勢折線圖卡片 -->
+                        <g class="intro-deco intro-deco-float-1">
+                            <rect x="20" y="42" width="56" height="36" rx="7" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                            <path d="M 28 68 L 38 61 L 47 64 L 58 52 L 68 49" fill="none" stroke="#18181B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="68" cy="49" r="2.3" fill="#EAB308"/>
+                        </g>
+
+                        <!-- 左側浮動 2：微型三柱狀小圖塗鴉 -->
+                        <g class="intro-deco intro-deco-float-2">
+                            <line x1="42" y1="128" x2="80" y2="128" stroke="#A1A1AA" stroke-width="1.4" stroke-linecap="round"/>
+                            <rect x="47" y="116" width="7" height="12" rx="1.8" fill="#D4D4D8"/>
+                            <rect x="58" y="109" width="7" height="19" rx="1.8" fill="#A1A1AA"/>
+                            <rect x="69" y="102" width="7" height="26" rx="1.8" fill="#18181B"/>
+                        </g>
+
+                        <!-- 右側浮動 1：手繪極簡雲朵與暖黃閃光 -->
+                        <g class="intro-deco intro-deco-float-3">
+                            <path d="M 284 74 C 276 74, 273 65, 279 60 C 281 52, 291 48, 299 53 C 306 47, 319 50, 321 59 C 329 60, 331 74, 322 74 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8" stroke-linejoin="round"/>
+                            <g stroke="#EAB308" stroke-width="1.6" stroke-linecap="round">
+                                <line x1="322" y1="45" x2="326" y2="40"/>
+                                <line x1="328" y1="49" x2="334" y2="48"/>
+                                <line x1="316" y1="42" x2="317" y2="36"/>
+                            </g>
+                        </g>
+
+                        <!-- 右側浮動 2：暖黃四角星 -->
+                        <g class="intro-deco intro-deco-float-4">
+                            <path d="M 298 106 Q 298 114 306 114 Q 298 114 298 122 Q 298 114 290 114 Q 298 114 298 106 Z" fill="#EAB308"/>
+                        </g>
+
+                        <!-- 右下旋轉小加號 -->
+                        <g class="intro-deco intro-spin" stroke="#52525B" stroke-width="1.6" stroke-linecap="round">
+                            <line x1="320" y1="128" x2="328" y2="128"/>
+                            <line x1="324" y1="124" x2="324" y2="132"/>
+                        </g>
+                    </g>
+
+                    <!-- 中央小角色（移除揮手手臂，維持安穩探頭） -->
                     <g clip-path="url(#intro-stage-clip)">
                         <g id="intro-character">
-                            <!-- 暖黃色驚喜光芒 -->
+                            <!-- 頭頂暖黃色三道驚喜光芒 -->
                             <g id="intro-sparkles" stroke="#EAB308" stroke-width="2.8" stroke-linecap="round">
-                                <line class="intro-spark" x1="94" y1="28" x2="86" y2="17"/>
-                                <line class="intro-spark" x1="120" y1="22" x2="120" y2="9"/>
-                                <line class="intro-spark" x1="146" y1="28" x2="154" y2="17"/>
+                                <line class="intro-spark" x1="154" y1="34" x2="146" y2="23"/>
+                                <line class="intro-spark" x1="180" y1="28" x2="180" y2="15"/>
+                                <line class="intro-spark" x1="206" y1="34" x2="214" y2="23"/>
                             </g>
 
                             <!-- 身體與襯衫領口 -->
-                            <path d="M 76 154 C 78 122, 96 112, 120 112 C 144 112, 162 122, 164 154 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M 107 113 L 114 126 L 120 118 L 126 126 L 133 113" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-                            <!-- 右側揮手小手臂 -->
-                            <g id="intro-hand">
-                                <path d="M 157 126 C 173 119, 182 106, 179 94 C 177 88, 169 89, 167 96 C 165 103, 160 110, 152 115" fill="#FFFFFF" stroke="#18181B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                            </g>
+                            <path d="M 136 160 C 138 128, 156 118, 180 118 C 204 118, 222 128, 224 160 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M 167 119 L 174 132 L 180 124 L 186 132 L 193 119" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 
                             <!-- 左右耳朵 -->
-                            <circle cx="85" cy="79" r="7.5" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
-                            <circle cx="155" cy="79" r="7.5" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+                            <circle cx="145" cy="85" r="7.5" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+                            <circle cx="215" cy="85" r="7.5" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
 
                             <!-- 臉龐輪廓 -->
-                            <path d="M 87 76 C 87 52, 102 42, 120 42 C 138 42, 153 52, 153 76 C 153 98, 139 112, 120 112 C 101 112, 87 98, 87 76 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/>
+                            <path d="M 147 82 C 147 58, 162 48, 180 48 C 198 48, 213 58, 213 82 C 213 104, 199 118, 180 118 C 161 118, 147 104, 147 82 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/>
 
                             <!-- 旁分短髮 -->
-                            <path d="M 85 73 C 83 51, 98 37, 122 37 C 144 37, 157 50, 155 73 C 149 62, 141 59, 134 61 C 127 55, 114 55, 105 63 C 97 61, 90 65, 85 73 Z" fill="#18181B" stroke="#18181B" stroke-width="2.4" stroke-linejoin="round"/>
+                            <path d="M 145 79 C 143 57, 158 43, 182 43 C 204 43, 217 56, 215 79 C 209 68, 201 65, 194 67 C 187 61, 174 61, 165 69 C 157 67, 150 71, 145 79 Z" fill="#18181B" stroke="#18181B" stroke-width="2.4" stroke-linejoin="round"/>
 
-                            <!-- 臉頰淡紅暈 -->
-                            <ellipse cx="101" cy="87" rx="5" ry="2.8" fill="#F4A261" opacity="0.35"/>
-                            <ellipse cx="139" cy="87" rx="5" ry="2.8" fill="#F4A261" opacity="0.35"/>
+                            <!-- 五官（含滑鼠眼神微跟隨與點擊笑眼切換） -->
+                            <g id="intro-face-track">
+                                <!-- 臉頰淡紅暈 -->
+                                <ellipse cx="161" cy="93" rx="5" ry="2.8" fill="#F4A261" opacity="0.35"/>
+                                <ellipse cx="199" cy="93" rx="5" ry="2.8" fill="#F4A261" opacity="0.35"/>
 
-                            <!-- 豆豆眼（含眨眼動態） -->
-                            <g id="intro-eyes">
-                                <circle cx="108" cy="80" r="2.7" fill="#18181B"/>
-                                <circle cx="132" cy="80" r="2.7" fill="#18181B"/>
+                                <!-- 豆豆眼（含眨眼動態） -->
+                                <g id="intro-eyes">
+                                    <circle cx="168" cy="86" r="2.7" fill="#18181B"/>
+                                    <circle cx="192" cy="86" r="2.7" fill="#18181B"/>
+                                </g>
+
+                                <!-- 點擊進入時的 ^ ^ 開心笑眼 -->
+                                <g id="intro-happy-eyes" opacity="0" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round">
+                                    <path d="M 163 87 Q 168 81 173 87"/>
+                                    <path d="M 187 87 Q 192 81 197 87"/>
+                                </g>
+
+                                <!-- 微笑嘴角 -->
+                                <path d="M 175 96 Q 180 101 185 96" fill="none" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
                             </g>
-
-                            <!-- 微笑嘴角 -->
-                            <path d="M 115 90 Q 120 95 125 90" fill="none" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
                         </g>
                     </g>
 
                     <!-- 角色探頭底線 -->
-                    <line x1="36" y1="148" x2="204" y2="148" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="96" y1="154" x2="264" y2="154" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
                 </svg>
             </div>
 
             <!-- 點擊任意處進入提示 -->
-            <div id="intro-prompt" class="mt-5 inline-flex items-center gap-2 font-mono text-xs text-muted tracking-wide opacity-0">
+            <div id="intro-prompt" class="mt-4 inline-flex items-center gap-2 font-mono text-xs text-muted tracking-wide opacity-0">
                 <span>Click anywhere to enter · 點擊任意處進入</span>
             </div>
         </div>
@@ -996,7 +1063,7 @@
                     <span class="font-mono text-xs uppercase tracking-wider text-muted block">04 / GET IN TOUCH</span>
                     <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">Contact 聯絡</h2>
                     <p class="text-sm text-slate pt-1">歡迎互相交流</p>
-                    <p class="text-xs sm:text-sm text-muted">Feel free to reach out and connect.</p>
+                    <p class="text-xs sm:text-sm text-muted">Feel free to reach out and connect</p>
                 </div>
 
                 <!-- 右側 8 欄：2×2 等寬瑞士網格（分隔線置中且上下延伸） -->
@@ -1033,8 +1100,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-    <script>
-        let introOpen = true;
+    let introOpen = true;
         let isDismissingIntro = false;
         let introIdleTweens = [];
 
@@ -1042,6 +1108,35 @@
         function killIntroIdleTweens() {
             introIdleTweens.forEach(t => t && t.kill());
             introIdleTweens = [];
+        }
+
+        // 0.5 滑鼠眼神微跟隨與周邊裝飾視差景深
+        function handleIntroMouseMove(e) {
+            if (!introOpen || isDismissingIntro || typeof gsap === 'undefined') return;
+            const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+            const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+
+            gsap.to('#intro-face-track', {
+                x: nx * 3.5,
+                y: ny * 2.2,
+                duration: 0.45,
+                ease: 'power2.out',
+                overwrite: 'auto'
+            });
+            gsap.to('.intro-parallax-near', {
+                x: nx * 7,
+                y: ny * 4.5,
+                duration: 0.6,
+                ease: 'power2.out',
+                overwrite: 'auto'
+            });
+            gsap.to('.intro-parallax-far', {
+                x: nx * -4.5,
+                y: ny * -3,
+                duration: 0.7,
+                ease: 'power2.out',
+                overwrite: 'auto'
+            });
         }
 
         // 1. 播放開場導入動畫（停留等待使用者點擊任意處才進入主畫面）
@@ -1053,6 +1148,8 @@
             introOpen = true;
             isDismissingIntro = false;
             killIntroIdleTweens();
+            window.removeEventListener('mousemove', handleIntroMouseMove);
+            window.addEventListener('mousemove', handleIntroMouseMove);
 
             document.body.classList.add('overflow-hidden');
             overlay.style.display = 'flex';
@@ -1069,15 +1166,24 @@
                 return;
             }
 
-            gsap.killTweensOf(['#intro-overlay', '#intro-character', '#intro-bubble', '#intro-prompt', '.intro-spark', '#intro-hand', '#intro-eyes']);
+            gsap.killTweensOf([
+                '#intro-overlay', '#intro-character', '#intro-bubble', '#intro-prompt',
+                '.intro-spark', '#intro-eyes', '#intro-happy-eyes', '#intro-face-track',
+                '#intro-orbit', '.intro-deco', '.intro-spin', '.intro-parallax-near', '.intro-parallax-far'
+            ]);
 
             gsap.set('#intro-overlay', { yPercent: 0, opacity: 1 });
-            gsap.set('#intro-character', { y: 125, opacity: 1 });
+            gsap.set('#intro-character', { y: 130, opacity: 1 });
+            gsap.set('#intro-face-track', { x: 0, y: 0 });
+            gsap.set(['.intro-parallax-near', '.intro-parallax-far'], { x: 0, y: 0 });
             gsap.set('#intro-bubble', { y: 14, scale: 0.88, opacity: 0 });
             gsap.set('#intro-prompt', { y: 8, opacity: 0 });
             gsap.set('.intro-spark', { scale: 0, opacity: 0, transformOrigin: 'center bottom' });
-            gsap.set('#intro-hand', { rotation: 0, transformOrigin: '156px 124px' });
-            gsap.set('#intro-eyes', { scaleY: 1, transformOrigin: 'center center' });
+            gsap.set('#intro-eyes', { scaleY: 1, opacity: 1, transformOrigin: 'center center' });
+            gsap.set('#intro-happy-eyes', { opacity: 0 });
+            gsap.set('#intro-orbit', { opacity: 0, rotation: 0, transformOrigin: '180px 108px' });
+            gsap.set('.intro-deco', { scale: 0.5, opacity: 0, y: 0, transformOrigin: 'center center' });
+            gsap.set('.intro-spin', { rotation: 0, transformOrigin: 'center center' });
 
             const tl = gsap.timeline();
             tl.to('#intro-character', {
@@ -1085,37 +1191,71 @@
                 duration: 0.72,
                 ease: 'back.out(1.65)'
             })
+            .to('#intro-orbit', {
+                opacity: 1,
+                duration: 0.55,
+                ease: 'power2.out'
+            }, '-=0.45')
             .to('.intro-spark', {
                 scale: 1,
                 opacity: 1,
                 duration: 0.35,
                 stagger: 0.06,
                 ease: 'back.out(2)'
-            }, '-=0.32')
+            }, '-=0.35')
             .to('#intro-bubble', {
                 y: 0,
                 scale: 1,
                 opacity: 1,
                 duration: 0.45,
                 ease: 'back.out(1.6)'
-            }, '-=0.28')
+            }, '-=0.3')
+            .to('.intro-deco', {
+                scale: 1,
+                opacity: 1,
+                duration: 0.45,
+                stagger: 0.05,
+                ease: 'back.out(1.8)'
+            }, '-=0.32')
             .to('#intro-prompt', {
                 y: 0,
                 opacity: 1,
                 duration: 0.4,
                 ease: 'power2.out'
-            }, '-=0.15')
+            }, '-=0.18')
             .add(() => {
                 if (!introOpen || isDismissingIntro) return;
 
-                // 揮手待機動態
-                introIdleTweens.push(gsap.to('#intro-hand', {
-                    rotation: 16,
-                    duration: 0.42,
+                // 背景細虛線軌道緩慢旋轉
+                introIdleTweens.push(gsap.to('#intro-orbit', {
+                    rotation: 360,
+                    duration: 36,
                     repeat: -1,
-                    yoyo: true,
-                    ease: 'sine.inOut',
-                    repeatDelay: 0.05
+                    ease: 'none'
+                }));
+
+                // 周邊裝飾錯落輕盈漂浮
+                introIdleTweens.push(gsap.to('.intro-deco-float-1', {
+                    y: -5, duration: 2.2, repeat: -1, yoyo: true, ease: 'sine.inOut'
+                }));
+                introIdleTweens.push(gsap.to('.intro-deco-float-2', {
+                    y: 4.5, duration: 2.6, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.3
+                }));
+                introIdleTweens.push(gsap.to('.intro-deco-float-3', {
+                    y: -5.5, duration: 2.5, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.15
+                }));
+                introIdleTweens.push(gsap.to('.intro-deco-float-4', {
+                    y: 4, scale: 1.12, duration: 1.9, repeat: -1, yoyo: true, ease: 'sine.inOut'
+                }));
+
+                // 幾何小加號緩慢旋轉
+                introIdleTweens.push(gsap.to('.intro-spin', {
+                    rotation: 360, duration: 14, repeat: -1, ease: 'none'
+                }));
+
+                // 對話框輕微漂浮
+                introIdleTweens.push(gsap.to('#intro-bubble', {
+                    y: -3, duration: 2.4, repeat: -1, yoyo: true, ease: 'sine.inOut'
                 }));
 
                 // 自然眨眼動態
@@ -1124,7 +1264,7 @@
                        .to('#intro-eyes', { scaleY: 1, duration: 0.1, ease: 'power1.out' });
                 introIdleTweens.push(blinkTl);
 
-                // 光芒微閃動態
+                // 頭頂光芒微閃
                 introIdleTweens.push(gsap.to('.intro-spark', {
                     scale: 1.12,
                     duration: 0.75,
@@ -1145,11 +1285,12 @@
             });
         }
 
-        // 2. 點擊任意處關閉開場層並進入主畫面
+        // 2. 點擊任意處關閉開場層並進入主畫面（含 ^ ^ 開心笑眼小跳躍）
         function dismissIntro() {
             if (!introOpen || isDismissingIntro) return;
             isDismissingIntro = true;
             killIntroIdleTweens();
+            window.removeEventListener('mousemove', handleIntroMouseMove);
 
             const overlay = document.getElementById('intro-overlay');
             const replayBtn = document.getElementById('replay-intro-btn');
@@ -1173,18 +1314,33 @@
                 return;
             }
 
+            // 瞬間切換為 ^ ^ 開心笑眼並輕輕跳一下
+            gsap.set('#intro-eyes', { opacity: 0 });
+            gsap.set('#intro-happy-eyes', { opacity: 1 });
+
             const exitTl = gsap.timeline({ onComplete: finishEnter });
-            exitTl.to(['#intro-bubble', '#intro-prompt'], {
+            exitTl.to('#intro-character', {
+                y: -12,
+                duration: 0.16,
+                ease: 'power2.out'
+            })
+            .to(['.intro-deco', '#intro-orbit'], {
+                scale: 1.14,
+                opacity: 0,
+                duration: 0.28,
+                ease: 'power2.in'
+            }, '<')
+            .to(['#intro-bubble', '#intro-prompt'], {
                 y: -8,
                 opacity: 0,
                 duration: 0.24,
                 ease: 'power2.in'
-            })
+            }, '-=0.14')
             .to('#intro-character', {
-                y: 120,
+                y: 130,
                 duration: 0.34,
                 ease: 'power2.in'
-            }, '-=0.14')
+            }, '-=0.12')
             .to('#intro-overlay', {
                 yPercent: -100,
                 duration: 0.62,
